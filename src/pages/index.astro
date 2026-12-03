@@ -7,16 +7,15 @@ const headline = "I build products, and the people who build them.";
 <MainLayout windowTitle='Home' width={1040} fit>
   <section class='px-6 py-10 @2xl:px-14 @2xl:py-14'>
     <div>
-      <h1
-        class='flex flex-wrap text-slate-200 gap-x-[0.25em] text-5xl @lg:text-6xl @2xl:text-7xl @4xl:text-8xl @5xl:text-[115px] text-left max-w-screen-lg'
-      >
-        {
-          headline.split(" ").map((word, i) => (
-            <span class='animate-fade-in-up' style={{ animationDelay: `${i * 80}ms` }}>
-              {word}
-            </span>
-          ))
-        }
+      <h1 class='flex flex-wrap text-slate-200 gap-x-[0.25em] text-5xl @lg:text-6xl @2xl:text-7xl @4xl:text-8xl @5xl:text-[115px] text-left max-w-screen-lg'>
+        {headline.split(" ").map((word, i) => (
+          <span
+            class='animate-fade-in-up'
+            style={{ animationDelay: `${i * 80}ms` }}
+          >
+            {word}
+          </span>
+        ))}
       </h1>
       <p
         class='@2xl:w-3/5 text-slate-300 mt-6 @4xl:text-lg text-pretty animate-fade-in-up'
@@ -27,36 +26,53 @@ const headline = "I build products, and the people who build them.";
           href='https://thedomeacademy.com'
           target='_blank'
           class='text-slate-400 underline hover:text-rose-500/75 hover:underline underline-offset-2 duration-200'
-          >Dome Academy</a
-        >🎓. I'm also currently building <a
+        >
+          Dome Academy
+        </a>
+        🎓. I'm also currently building{" "}
+        <a
           href='https://spit.sh'
           target='_blank'
           class='text-slate-400 underline hover:text-fuchsia-500/75 hover:underline underline-offset-2 duration-200'
-          >Spit.sh</a
-        >🧙🏼‍♂️ in public and researching frontier technologies across AI,
+        >
+          Spit.sh
+        </a>
+        🧙🏼‍♂️ in public and researching frontier technologies across AI,
         decentralized systems, and secure autonomous machines.
       </p>
       <p
         class='@2xl:w-3/5 text-slate-300 mt-4 @4xl:text-lg text-pretty animate-fade-in-up'
         style={{ animationDelay: "900ms", animationFillMode: "both" }}
       >
-        Previously, I helped democratize financial access at <a
+        Previously, I helped democratize financial access at{" "}
+        <a
           href='/blog/thank-you-onboard'
           class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
-          >Onboard</a
-        >. Lately I've been writing Rust, building an <a
+        >
+          Onboard
+        </a>
+        . Lately I've been writing Rust, building an{" "}
+        <a
           href='/projects/rex-evm'
           class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
-          >EVM</a
-        > and a <a
+        >
+          EVM
+        </a>{" "}
+        and a{" "}
+        <a
           href='/projects/rs-miniredis'
           class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
-          >Redis clone</a
-        > from scratch, and tinkering with hardware. I write about it all on <a
+        >
+          Redis clone
+        </a>{" "}
+        from scratch, and tinkering with hardware. I write about it all on{" "}
+        <a
           href='/blog'
           class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
-          >my blog</a
-        >.
+        >
+          my blog
+        </a>
+        .
       </p>
       <div class='flex mt-6 gap-x-3'>
         <a

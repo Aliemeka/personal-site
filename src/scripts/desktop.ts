@@ -168,6 +168,7 @@ function fill(win: Win, path: string, page: Page) {
   win.el.setAttribute("aria-label", page.title);
   initToc(win);
   initBounce(win.body);
+  addCopyButtons(win.body);
 }
 
 function createWindow(key: string, path: string, page: Page): Win {
@@ -466,6 +467,45 @@ function initToc(win: Win) {
   win.tocObserver = observer;
 }
 
+/** Give every code block in a write-up a "Copy" button. */
+function addCopyButtons(root: HTMLElement) {
+  root.querySelectorAll<HTMLPreElement>(".inner-blog pre").forEach((pre) => {
+    if (pre.parentElement?.classList.contains("code-block")) return;
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-block";
+    pre.replaceWith(wrapper);
+    wrapper.append(pre);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "code-copy";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy code to clipboard");
+    wrapper.append(button);
+  });
+}
+
+async function onCopyClick(e: MouseEvent) {
+  const button = (e.target as Element | null)?.closest?.<HTMLButtonElement>(".code-copy");
+  if (!button) return;
+  const text = button.parentElement?.querySelector("pre")?.innerText.replace(/\n$/, "") ?? "";
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied";
+  } catch {
+    button.textContent = "Selected"; // clipboard blocked: select the code for a manual copy
+    const range = document.createRange();
+    range.selectNodeContents(button.parentElement!.querySelector("pre")!);
+    getSelection()?.removeAllRanges();
+    getSelection()?.addRange(range);
+  }
+  button.dataset.copied = "";
+  setTimeout(() => {
+    button.textContent = "Copy";
+    delete button.dataset.copied;
+  }, 1500);
+}
+
 function prefetch(e: Event) {
   const a = e.currentTarget as HTMLAnchorElement;
   const path = normalizePath(new URL(a.href).pathname);
@@ -492,6 +532,7 @@ export function initDesktop() {
     place(win);
     initToc(win);
     initBounce(win.body);
+    addCopyButtons(win.body);
     setActive(win);
   }
   render();
@@ -499,6 +540,7 @@ export function initDesktop() {
   history.replaceState({ desktop: true }, "", location.href);
   window.addEventListener("popstate", () => void open(location.href, { push: false }));
   document.addEventListener("click", onDocumentClick);
+  document.addEventListener("click", (e) => void onCopyClick(e));
   document.querySelectorAll("[data-prefetch]").forEach((a) => {
     a.addEventListener("pointerenter", prefetch);
     a.addEventListener("focus", prefetch);
