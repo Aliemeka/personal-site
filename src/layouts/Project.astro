@@ -1,10 +1,11 @@
 ---
 import MainLayout from "./MainLayout.astro";
-import { SITE_TITLE } from "../config";
 import { convertDate } from "../utils";
 
 import "../styles/blog.css";
 import TableOfContents from "../components/TableOfContents.astro";
+import ProjectsShell from "../components/projects/ProjectsShell.astro";
+import { getProjectGroups } from "../projects";
 
 export interface Props {
   content: {
@@ -28,14 +29,15 @@ const {
   headings,
 } = Astro.props;
 const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
+const groups = await getProjectGroups();
 ---
 
 <MainLayout
-  title={`${title} | Projects | ${SITE_TITLE}`}
+  title={title}
   description={description}
   image={image?.url}
   windowTitle={title}
-  width={860}
+  width={1040}
 >
     <style>
       hr {
@@ -44,6 +46,7 @@ const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
       }
     </style>
 
+    <ProjectsShell groups={groups} mode='link' current={slug}>
       <div class='flex justify-center gap-10 px-5 @2xl:px-10'>
         <article
           class='min-w-0 w-full max-w-screen-md text-slate-300 pt-8 pb-12 blog-page'
@@ -111,8 +114,9 @@ const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
             <slot />
           </div>
         </article>
-        <aside class='hidden @5xl:block shrink-0 pt-8'>
+        <aside class='hidden @6xl:block shrink-0 pt-8'>
           <TableOfContents headings={headings} />
         </aside>
       </div>
+    </ProjectsShell>
 </MainLayout>

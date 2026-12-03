@@ -2,6 +2,8 @@
 layout: ../../layouts/Project.astro
 title: "Spit.sh"
 description: "A URL shortener with extra features including real-time analytics, custom domains, and QR code generation to enhance your online marketing efforts."
+summary: "URL shortener with analytics"
+category: "Apps"
 image:
   url: "https://res.cloudinary.com/emekadinary/image/upload/q_60/v1742965824/Projects%20Screenshot/spit-sh_xttlxw.webp"
   alt: "Spit.sh Screenshot"

@@ -2,6 +2,8 @@
 layout: ../../layouts/Project.astro
 title: "Rust Mini-Redis"
 description: "A lightweight, blazingly-fast in-memory key-value store inspired by Redis, built with Rust and Tokio."
+summary: "A Redis-style store in Rust"
+category: "Tools"
 pubDate: "2026-02-23"
 author: "Emeka Allison"
 tags: ["Rust", "Tokio", "TCP", "Systems Programming", "Low-level I/O"]

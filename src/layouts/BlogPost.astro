@@ -1,6 +1,5 @@
 ---
 import MainLayout from "./MainLayout.astro";
-import { SITE_TITLE } from "../config";
 import { convertDate } from "../utils";
 
 import "../styles/blog.css";
@@ -30,7 +29,7 @@ const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
 ---
 
 <MainLayout
-  title={`${title} | ${SITE_TITLE}`}
+  title={title}
   description={description}
   image={image?.url}
   windowTitle={title}

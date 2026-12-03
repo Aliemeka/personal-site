@@ -2,6 +2,8 @@
 layout: ../../layouts/Project.astro
 title: "Sweet Savor"
 description: "A food delivery service platform offering delicious meals at your convenience with a seamless ordering process."
+summary: "Food delivery platform"
+category: "Apps"
 image:
   url: "https://res.cloudinary.com/emekadinary/image/upload/q_60/v1742965580/Projects%20Screenshot/sweet-savor_pse9r2.webp"
   alt: "Sweet Savor Website Screenshot"

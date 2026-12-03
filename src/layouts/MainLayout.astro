@@ -3,14 +3,14 @@ import BaseHead from "../components/BaseHead.astro";
 import DesktopIcon from "../components/desktop/DesktopIcon.astro";
 import Window from "../components/desktop/Window.astro";
 import ThemePicker from "../components/desktop/ThemePicker.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../config";
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION } from "../config";
 import "../styles/global.css";
 import "../styles/blog.css";
 import "../styles/desktop.css";
 import "../styles/themes.css";
 
 export interface Props {
-  /** Document <title>. Defaults to the site title. */
+  /** Page name, shown as "Emeka Allison | <title>". Defaults to the tagline. */
   title?: string;
   description?: string;
   image?: string;
@@ -27,7 +27,7 @@ export interface Props {
 }
 
 const {
-  title = SITE_TITLE,
+  title = SITE_TAGLINE,
   description = SITE_DESCRIPTION,
   image,
   windowTitle,
@@ -40,6 +40,8 @@ const {
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const windowKey = path.split("/").filter(Boolean)[0] || "home";
 const year = new Date().getFullYear();
+const pageTitle = `${SITE_TITLE} | ${title}`;
+const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE}`;
 ---
 
 <!doctype html>
@@ -53,9 +55,9 @@ const year = new Date().getFullYear();
         }
       } catch (e) {}
     </script>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead title={pageTitle} description={description} image={image} />
   </head>
-  <body class='desktop-body'>
+  <body class='desktop-body' data-home-title={homeTitle}>
     <div class='desktop-frame'>
       <header class='desktop-topbar'>
         <a href='/' class='desktop-brand'>

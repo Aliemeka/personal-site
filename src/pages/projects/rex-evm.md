@@ -2,6 +2,8 @@
 layout: ../../layouts/Project.astro
 title: "rex-evm"
 description: "A minimal Ethereum Virtual Machine written in Rust, with a small CLI for executing raw smart contract bytecode."
+summary: "A minimal Ethereum VM in Rust"
+category: "Tools"
 pubDate: "2026-05-08"
 author: "Emeka Allison"
 tags:

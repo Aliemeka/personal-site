@@ -726,3 +726,180 @@
     font-size: 8px;
   }
 }
+
+/* ---------- Projects window: sidebar + preview/details ---------- */
+
+.projects-sidebar {
+  padding: 24px 16px;
+}
+
+.projects-sidebar-title {
+  margin: 0 10px 20px;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.projects-sidebar-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.projects-group + .projects-group {
+  margin-top: 24px;
+}
+
+.projects-group-label {
+  margin: 0 0 6px;
+  padding: 0 10px 8px;
+  border-bottom: 1px solid rgb(var(--fg-rgb) / 0.12);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.project-item {
+  display: block;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.project-item:hover {
+  background: rgb(var(--fg-rgb) / 0.05);
+}
+
+.project-item[aria-current="page"] {
+  background: rgb(var(--fg-rgb) / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.1);
+}
+
+.project-item-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.project-item-summary {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* Overview: only the chosen project's preview is shown (see projects/index). */
+.project-preview {
+  display: none;
+  padding: 24px;
+}
+
+.project-preview-image,
+.project-preview-placeholder {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.1);
+}
+
+.project-preview-image {
+  height: auto;
+  background: rgb(var(--fg-rgb) / 0.04);
+}
+
+/* For projects without a screenshot. */
+.project-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  aspect-ratio: 16 / 10;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent-a) 18%, transparent), transparent 55%),
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-b) 18%, transparent), transparent 55%),
+    rgb(var(--fg-rgb) / 0.03);
+}
+
+.project-preview-placeholder-title {
+  font-family: "Young Serif", serif;
+  font-size: clamp(2rem, 7cqw, 4rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.project-preview-placeholder-tags {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.project-preview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgb(var(--fg-rgb) / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.14);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+
+.project-preview-link:hover {
+  background: rgb(var(--fg-rgb) / 0.14);
+}
+
+.project-preview-link span {
+  transition: transform 150ms;
+}
+
+.project-preview-link:hover span {
+  transform: translateX(3px);
+}
+
+/* Narrow windows: one column. The details page drops the list and relies on
+   its "Projects /" breadcrumb to get back. */
+.projects-shell[data-mode="link"] .projects-sidebar {
+  display: none;
+}
+
+/* Wide windows: list and content side by side, each scrolling on its own. */
+@container (min-width: 48rem) {
+  .projects-shell {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  .projects-shell[data-mode="link"] .projects-sidebar {
+    display: block;
+  }
+
+  .projects-sidebar {
+    overflow-y: auto;
+    border-right: 1px solid rgb(var(--fg-rgb) / 0.1);
+    scrollbar-width: thin;
+  }
+
+  .projects-main {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .project-preview {
+    padding: 40px;
+  }
+}

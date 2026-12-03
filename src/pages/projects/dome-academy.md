@@ -2,6 +2,8 @@
 layout: ../../layouts/Project.astro
 title: "Dome Academy"
 description: "A community-focused educational platform for developers, offering hands-on project-based learning and professional development resources."
+summary: "Project-based learning for developers"
+category: "Apps"
 image:
   url: "https://res.cloudinary.com/emekadinary/image/upload/q_60/v1772074710/Projects%20Screenshot/dome-new_fyoluz.webp"
   alt: "Dome Academy Screenshot"

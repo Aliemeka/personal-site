@@ -480,7 +480,7 @@ export function initDesktop() {
   layer = document.getElementById("windows")!;
   taskbar = document.getElementById("taskbar")!;
   template = document.getElementById("window-template") as HTMLTemplateElement;
-  defaultTitle = document.querySelector(".desktop-brand")?.textContent?.trim() || document.title;
+  defaultTitle = document.body.dataset.homeTitle || document.title;
 
   const initial = layer.querySelector<HTMLElement>("[data-window]:not([data-template])");
   if (initial) {

@@ -1,0 +1,64 @@
+---
+/**
+ * Two-column frame for the Projects window: the grouped project list on the
+ * left, and whatever the page puts in the default slot on the right.
+ *
+ * mode="pick"  (the /projects overview): list items are <label>s for radio
+ *              inputs the page passes in the "before" slot, so choosing a
+ *              project swaps the preview with CSS alone. Window content is
+ *              injected as HTML, so page scripts would never run.
+ * mode="link"  (a project's details page): list items link to each project's
+ *              details, and the current one is highlighted.
+ */
+import type { ProjectGroup } from "../../projects";
+
+export interface Props {
+  groups: ProjectGroup[];
+  mode: "pick" | "link";
+  current?: string;
+}
+
+const { groups, mode, current } = Astro.props;
+---
+
+<div class='projects-shell' data-mode={mode}>
+  <slot name='before' />
+
+  <aside class='projects-sidebar' aria-label='Projects'>
+    <h2 class='projects-sidebar-title'>
+      {mode === "link" ? <a href='/projects'>Projects</a> : "Projects"}
+    </h2>
+    {
+      groups.map(({ category, projects }) => (
+        <section class='projects-group'>
+          <h3 class='projects-group-label'>{category}</h3>
+          <ul>
+            {projects.map((project) => (
+              <li>
+                {mode === "pick" ? (
+                  <label class='project-item' for={`pick-${project.slug}`}>
+                    <span class='project-item-title'>{project.title}</span>
+                    <span class='project-item-summary'>{project.summary}</span>
+                  </label>
+                ) : (
+                  <a
+                    class='project-item'
+                    href={project.url}
+                    aria-current={project.slug === current ? "page" : undefined}
+                  >
+                    <span class='project-item-title'>{project.title}</span>
+                    <span class='project-item-summary'>{project.summary}</span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </aside>
+
+  <div class='projects-main'>
+    <slot />
+  </div>
+</div>
