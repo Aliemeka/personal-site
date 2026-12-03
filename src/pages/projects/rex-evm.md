@@ -6,6 +6,7 @@ summary: "A minimal Ethereum VM in Rust"
 category: "Tools"
 pubDate: "2026-05-08"
 author: "Emeka Allison"
+rss: true
 tags:
   ["Rust", "Ethereum", "EVM", "Systems Programming", "Bytecode", "CLI"]
 ---

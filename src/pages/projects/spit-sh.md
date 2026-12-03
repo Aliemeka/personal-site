@@ -9,6 +9,7 @@ image:
   alt: "Spit.sh homepage"
 pubDate: "2023-01-01"
 author: "Emeka Allison"
+rss: true
 tags: ["Next.js", "FastAPI", "TypeScript", "Python", "PostgreSQL", "Open Source"]
 ---
 

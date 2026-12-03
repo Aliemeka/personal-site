@@ -9,6 +9,7 @@ image:
   alt: "The Onboard Direct app showing payout accounts and completed transactions"
 pubDate: "2024"
 author: "Emeka Allison"
+rss: true
 tags: ["React", "Crypto", "Payments", "Embeddable Widget"]
 ---
 

@@ -2,7 +2,7 @@
 layout: ../../layouts/BlogPost.astro
 title: "Rust Lang: In all Flavours"
 pubDate: 2026-06-22
-description: "Rust is a systems programming language that embodies the best accept of computer programming and still teaches you fundamentals"
+description: "Rust is a systems programming language that embodies the best aspects of computer programming and still teaches you fundamentals"
 author: "Emeka Allison"
 image:
   url: "https://res.cloudinary.com/emekadinary/image/upload/q_53/v1782167853/emeka's%20blog/Rust_in_all_Flavours_hklp0w.webp"

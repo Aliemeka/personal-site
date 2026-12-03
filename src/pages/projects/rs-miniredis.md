@@ -6,6 +6,7 @@ summary: "A Redis-style store in Rust"
 category: "Tools"
 pubDate: "2026-02-23"
 author: "Emeka Allison"
+rss: true
 tags: ["Rust", "Tokio", "TCP", "Concurrency", "Systems Programming", "crates.io"]
 ---
 
