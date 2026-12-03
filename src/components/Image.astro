@@ -9,19 +9,17 @@ interface Props {
   style?: string;
 }
 const { src, alt, width, height, class: className, style } = Astro.props;
-let inferSize = false;
-if (!width || !height) {
-  inferSize = true;
-}
+// Only ask Astro to measure the image when no size was given. Measuring a
+// remote image downloads it at build time, so callers should pass a size.
+// (Passing inferSize={false} would leak into the HTML as an attribute.)
+const sizing = width && height ? { width, height } : { inferSize: true };
 ---
 
 <Img
   loading='lazy'
   src={src}
   alt={alt}
-  width={width as any}
-  height={height as any}
-  inferSize={inferSize}
+  {...(sizing as any)}
   class={className}
   style={style}
 />

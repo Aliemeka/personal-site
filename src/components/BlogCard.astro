@@ -20,8 +20,16 @@ interface Props {
   style={`animation-delay: ${(Astro.props.index ?? 0) * 100}ms`}
 >
   <div class='mb-6' transition:name={`image-${Astro.props.url.split('/').pop()}`}>
+    {/*
+      Explicit width/height stop Astro downloading every remote image at
+      build time to measure it (which breaks builds when the network is
+      flaky). They only set the placeholder ratio before the image loads;
+      h-auto then shows each image at its natural shape.
+    */}
     <Image
       src={Astro.props.image.url}
+      width={1200}
+      height={675}
       class='w-full h-auto bg-white rounded-lg aspect-[4/3'
       alt={Astro.props.image.alt}
     />
