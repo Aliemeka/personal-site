@@ -31,6 +31,8 @@ type Win = {
   body: HTMLElement;
   titleEl: HTMLElement;
   tocObserver?: IntersectionObserver;
+  /** Set while the minimize animation runs; cleared if the window is restored. */
+  minimizing?: boolean;
 };
 
 const SECTION_LABELS: Record<string, string> = {
@@ -41,12 +43,15 @@ const SECTION_LABELS: Record<string, string> = {
   socials: "Socials",
   hobbies: "Hobbies",
   lobby: "Lobby",
+  resume: "Resume",
 };
 
 const CASCADE_OFFSET = 28;
 const EDGE_GRAB = 80; // px of a window that must stay on screen when dragged
 
 const mobile = window.matchMedia("(max-width: 767px)");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const GEOMETRY_KEY = "desktop:windows";
 const wins = new Map<string, Win>();
 const order: string[] = [];
 const pageCache = new Map<string, Promise<Page>>();
@@ -142,7 +147,12 @@ function register(el: HTMLElement): Win {
     titleEl: el.querySelector<HTMLElement>("[data-window-title]")!,
   };
 
+  el.tabIndex = -1; // focusable, so keyboard users land inside it
   el.addEventListener("pointerdown", () => focus(win), { capture: true });
+  el.addEventListener("focusin", () => {
+    if (active !== win) focus(win);
+  });
+  resizeObserver.observe(el);
 
   el.querySelector(".window-controls")!.addEventListener("click", (e) => {
     const action = (e.target as Element).closest<HTMLElement>("[data-action]")?.dataset.action;
@@ -183,8 +193,10 @@ function createWindow(key: string, path: string, page: Page): Win {
   const win = register(el);
   fill(win, path, page);
   if (page.maximized) setMaximized(win, true);
-  const others = [...wins.values()].filter((w) => w !== win && !isMinimized(w)).length;
-  place(win, (others % 6) * CASCADE_OFFSET);
+  if (!restoreGeometry(win)) {
+    const others = [...wins.values()].filter((w) => w !== win && !isMinimized(w)).length;
+    place(win, (others % 6) * CASCADE_OFFSET);
+  }
   return win;
 }
 
@@ -235,6 +247,7 @@ function setActive(win: Win | null) {
 const isNotFound = (win: Win) => !!win.body.querySelector("[data-not-found]");
 
 function focus(win: Win, { updateUrl = true } = {}) {
+  win.minimizing = false;
   win.el.classList.remove("is-minimized");
   if (active !== win) setActive(win);
   // Moving on to any other page dismisses the 404 window.
@@ -246,8 +259,10 @@ function focus(win: Win, { updateUrl = true } = {}) {
 }
 
 function close(win: Win) {
+  const hadFocus = win.el.contains(document.activeElement);
   win.tocObserver?.disconnect();
-  win.el.remove();
+  resizeObserver.unobserve(win.el);
+  fadeOut(win.el);
   wins.delete(win.key);
   order.splice(order.indexOf(win.key), 1);
   if (active === win) {
@@ -256,20 +271,32 @@ function close(win: Win) {
   }
   syncUrl("replace");
   render();
+  if (hadFocus) returnFocus(win.key);
 }
 
 const isLocked = (win: Win) => "locked" in win.el.dataset;
 
 function minimize(win: Win) {
   if (isLocked(win)) return;
-  win.el.classList.add("is-minimized");
+  const hadFocus = win.el.contains(document.activeElement);
+  const tab = taskbar.querySelector<HTMLElement>(`[data-key="${CSS.escape(win.key)}"]`);
+  win.minimizing = true;
   win.el.classList.remove("is-active");
   if (active === win) {
     active = null;
     setActive(topmost(win));
   }
   syncUrl("replace");
+  const finish = () => {
+    if (!win.minimizing) return; // restored mid-animation
+    win.minimizing = false;
+    win.el.classList.add("is-minimized");
+    render();
+  };
+  if (tab) void zoom(win, tab.getBoundingClientRect(), "out").then(finish);
+  else finish();
   render();
+  if (hadFocus) returnFocus(win.key);
 }
 
 function toggleMaximize(win: Win) {
@@ -282,6 +309,7 @@ function setMaximized(win: Win, maximized: boolean) {
   const btn = win.el.querySelector<HTMLElement>('[data-action="maximize"]')!;
   btn.setAttribute("aria-label", maximized ? "Restore window" : "Maximize window");
   btn.title = maximized ? "Restore" : "Maximize";
+  saveGeometry(win);
 }
 
 function enableDrag(win: Win) {
@@ -309,6 +337,7 @@ function enableDrag(win: Win) {
     };
     const end = () => {
       el.classList.remove("is-dragging");
+      saveGeometry(win);
       handle.removeEventListener("pointermove", move);
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
@@ -339,15 +368,18 @@ function scrollToHash(win: Win, hash: string) {
   win.body.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function open(href: string, { push = true } = {}) {
+async function open(href: string, { push = true, origin }: { push?: boolean; origin?: DOMRect } = {}) {
   const url = new URL(href, location.href);
   const path = normalizePath(url.pathname);
   const key = keyFor(path);
   const existing = wins.get(key);
 
   if (existing && existing.url === path) {
+    const wasHidden = isMinimized(existing) || !!existing.minimizing;
     focus(existing, { updateUrl: false });
     syncUrl(push ? "push" : "none");
+    if (origin && wasHidden) void zoom(existing, origin, "in");
+    if (origin) existing.el.focus({ preventScroll: true });
     scrollToHash(existing, url.hash);
     return;
   }
@@ -373,10 +405,16 @@ async function open(href: string, { push = true } = {}) {
   pending.delete(key);
 
   let win = wins.get(key);
+  const isNew = !win;
   if (win) fill(win, path, page);
   else win = createWindow(key, path, page);
   focus(win, { updateUrl: false });
   syncUrl(push ? "push" : "none");
+  if (isNew && origin) void zoom(win, origin, "in");
+  // Move keyboard focus into the window when the user opened it.
+  if (origin || win.el.contains(document.activeElement) || isNew) {
+    win.el.focus({ preventScroll: true });
+  }
   scrollToHash(win, url.hash);
 }
 
@@ -408,7 +446,8 @@ function onDocumentClick(e: MouseEvent) {
   }
 
   e.preventDefault();
-  void open(url.href);
+  const tile = a.matches("[data-desktop-icon]") ? a.querySelector(".desktop-icon-tile") : null;
+  void open(url.href, { origin: tile?.getBoundingClientRect() });
 }
 
 /* ------------------------------------------------------------ chrome */
@@ -423,13 +462,17 @@ function render() {
       btn.classList.toggle("is-active", win === active);
       btn.classList.toggle("is-minimized", isMinimized(win));
       btn.setAttribute("aria-pressed", String(win === active));
+      btn.dataset.key = key;
       const label = document.createElement("span");
       label.textContent = SECTION_LABELS[key] ?? win.title;
       btn.append(label);
       btn.title = win.title;
       btn.addEventListener("click", () => {
-        if (win === active && !isLocked(win)) minimize(win);
-        else focus(win);
+        if (win === active && !isLocked(win)) return minimize(win);
+        const from = btn.getBoundingClientRect();
+        const wasHidden = isMinimized(win) || !!win.minimizing;
+        focus(win);
+        if (wasHidden) void zoom(win, from, "in");
       });
       return btn;
     }),
@@ -513,6 +556,141 @@ function prefetch(e: Event) {
   if (win?.url !== path) loadPage(path).catch(() => {});
 }
 
+
+/* ---------------------------------------------------------- motion */
+
+/** Grow a window out of `from` (an icon or tab), or shrink it into it. */
+function zoom(win: Win, from: DOMRect, direction: "in" | "out"): Promise<void> {
+  if (reduceMotion.matches || !from.width) return Promise.resolve();
+  const r = win.el.getBoundingClientRect();
+  if (!r.width) return Promise.resolve();
+  const dx = from.left + from.width / 2 - (r.left + r.width / 2);
+  const dy = from.top + from.height / 2 - (r.top + r.height / 2);
+  const scale = clamp(from.width / r.width, 0.04, 0.25);
+  const small = { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0 };
+  const full = { transform: "translate(0px, 0px) scale(1)", opacity: 1 };
+  win.el.style.animation = "none"; // replaces the default pop-in
+  const duration = direction === "in" ? 280 : 220;
+  const animation = win.el.animate(direction === "in" ? [small, full] : [full, small], {
+    duration,
+    easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  });
+  return settled(animation, duration);
+}
+
+/**
+ * Resolve when an animation ends, or shortly after its duration at the
+ * latest. On a struggling device frames can lag far behind, and windows
+ * must still minimize and close on time.
+ */
+function settled(animation: Animation, duration: number): Promise<void> {
+  return Promise.race([
+    animation.finished.then(
+      () => undefined,
+      () => undefined,
+    ),
+    new Promise<void>((resolve) => setTimeout(resolve, duration + 120)),
+  ]);
+}
+
+/** Fade a closing window out, then remove it. */
+function fadeOut(el: HTMLElement) {
+  if (reduceMotion.matches) return el.remove();
+  el.style.pointerEvents = "none";
+  const animation = el.animate(
+    [
+      { opacity: 1, transform: "scale(1)" },
+      { opacity: 0, transform: "scale(0.96)" },
+    ],
+    { duration: 150, easing: "ease-in", fill: "forwards" },
+  );
+  void settled(animation, 150).then(() => el.remove());
+}
+
+/** After a window closes or minimizes, put focus somewhere sensible. */
+function returnFocus(key: string) {
+  const icon = [...document.querySelectorAll<HTMLAnchorElement>("[data-desktop-icon]")].find(
+    (a) => keyFor(normalizePath(new URL(a.href).pathname)) === key,
+  );
+  const target = icon ?? active?.el ?? document.querySelector<HTMLElement>(".desktop-brand");
+  target?.focus({ preventScroll: true });
+}
+
+/* ----------------------------------------------- remembered positions */
+
+type Geometry = { left: string; top: string; width?: string; height?: string; maximized?: boolean };
+
+function loadGeometry(): Record<string, Geometry> {
+  try {
+    return JSON.parse(sessionStorage.getItem(GEOMETRY_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
+/** Remember where a window is for the rest of the visit (this tab's session). */
+function saveGeometry(win: Win) {
+  const { el } = win;
+  if (mobile.matches || isLocked(win) || !("placed" in el.dataset)) return;
+  try {
+    const all = loadGeometry();
+    all[win.key] = {
+      left: el.style.left,
+      top: el.style.top,
+      // Inline width/height only exist once the user has resized the window.
+      width: el.style.width || undefined,
+      height: el.style.height || undefined,
+      maximized: el.classList.contains("is-maximized"),
+    };
+    sessionStorage.setItem(GEOMETRY_KEY, JSON.stringify(all));
+  } catch {
+    // storage unavailable: windows simply open centred next time
+  }
+}
+
+function restoreGeometry(win: Win): boolean {
+  if (mobile.matches || isLocked(win)) return false;
+  const saved = loadGeometry()[win.key];
+  if (!saved?.left || !saved.top) return false;
+  const { el } = win;
+  el.style.left = saved.left;
+  el.style.top = saved.top;
+  if (saved.width) el.style.width = saved.width;
+  if (saved.height) el.style.height = saved.height;
+  el.dataset.placed = "";
+  if (saved.maximized) setMaximized(win, true);
+  keepInView(win);
+  return true;
+}
+
+// Corner-resizing a window sets inline width/height; save them (debounced).
+const resizeTimers = new WeakMap<Element, number>();
+const resizeObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    const win = [...wins.values()].find((w) => w.el === target);
+    if (!win || !(target as HTMLElement).style.width) continue;
+    clearTimeout(resizeTimers.get(target));
+    resizeTimers.set(
+      target,
+      window.setTimeout(() => saveGeometry(win), 300),
+    );
+  }
+});
+
+/* ---------------------------------------------------------- keyboard */
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  if (document.querySelector(":popover-open")) return; // let the theme menu close itself
+  if (active && !isMinimized(active)) {
+    e.preventDefault();
+    const win = active;
+    // Escape always returns focus, even if it was elsewhere on the page.
+    win.el.focus({ preventScroll: true });
+    close(win);
+  }
+}
+
 /* -------------------------------------------------------------- init */
 
 export function initDesktop() {
@@ -529,7 +707,7 @@ export function initDesktop() {
     const page = pageFromContent(content, document.title);
     win.title = page.title;
     pageCache.set(win.url, Promise.resolve(page));
-    place(win);
+    if (!restoreGeometry(win)) place(win);
     initToc(win);
     initBounce(win.body);
     addCopyButtons(win.body);
@@ -540,6 +718,7 @@ export function initDesktop() {
   history.replaceState({ desktop: true }, "", location.href);
   window.addEventListener("popstate", () => void open(location.href, { push: false }));
   document.addEventListener("click", onDocumentClick);
+  document.addEventListener("keydown", onKeydown);
   document.addEventListener("click", (e) => void onCopyClick(e));
   document.querySelectorAll("[data-prefetch]").forEach((a) => {
     a.addEventListener("pointerenter", prefetch);

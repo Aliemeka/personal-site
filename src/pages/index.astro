@@ -5,9 +5,9 @@ const headline = "I build products, and the people who build them.";
 ---
 
 <MainLayout windowTitle='Home' width={1040} fit>
-  <section class='px-6 py-10 @2xl:px-14 @2xl:py-14'>
+  <section class='home-intro px-6 py-10 @2xl:px-14 @2xl:py-14'>
     <div>
-      <h1 class='flex flex-wrap text-slate-200 gap-x-[0.25em] text-5xl @lg:text-6xl @2xl:text-7xl @4xl:text-8xl @5xl:text-[115px] text-left max-w-screen-lg'>
+      <h1 class='home-headline flex flex-wrap text-slate-200 gap-x-[0.25em] text-left max-w-screen-lg'>
         {headline.split(" ").map((word, i) => (
           <span
             class='animate-fade-in-up'
@@ -18,7 +18,7 @@ const headline = "I build products, and the people who build them.";
         ))}
       </h1>
       <p
-        class='@2xl:w-3/5 text-slate-300 mt-6 @4xl:text-lg text-pretty animate-fade-in-up'
+        class='home-copy @2xl:w-3/5 text-slate-300 mt-6 @4xl:text-lg text-pretty animate-fade-in-up'
         style={{ animationDelay: "750ms", animationFillMode: "both" }}
       >
         I'm a product developer from Nigeria 🇳🇬, mentoring builders at
@@ -41,7 +41,7 @@ const headline = "I build products, and the people who build them.";
         decentralized systems, and secure autonomous machines.
       </p>
       <p
-        class='@2xl:w-3/5 text-slate-300 mt-4 @4xl:text-lg text-pretty animate-fade-in-up'
+        class='home-copy @2xl:w-3/5 text-slate-300 mt-4 @4xl:text-lg text-pretty animate-fade-in-up'
         style={{ animationDelay: "900ms", animationFillMode: "both" }}
       >
         Previously, I helped democratize financial access at{" "}
@@ -83,8 +83,7 @@ const headline = "I build products, and the people who build them.";
           Get in touch
         </a>
         <a
-          href='https://emekaallison.notion.site/Chukwuemeka-Allison-ea35b04285ad4aa3a5c6ee46e271d18f'
-          target='_blank'
+          href='/resume'
           class='text-slate-500 hover:text-slate-200 hover:underline underline-offset-2 duration-200 animate-fade-in-up'
           style={{ animationDelay: "1200ms", animationFillMode: "both" }}
         >

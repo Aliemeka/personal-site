@@ -3,11 +3,12 @@ import BaseHead from "../components/BaseHead.astro";
 import DesktopIcon from "../components/desktop/DesktopIcon.astro";
 import Window from "../components/desktop/Window.astro";
 import ThemePicker from "../components/desktop/ThemePicker.astro";
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION } from "../config";
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, WEATHER_LOCATION } from "../config";
 import "../styles/global.css";
 import "../styles/blog.css";
 import "../styles/desktop.css";
 import "../styles/themes.css";
+import "../styles/resume.css";
 
 export interface Props {
   /** Page name, shown as "Emeka Allison | <title>". Defaults to the tagline. */
@@ -84,6 +85,7 @@ const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE}`;
           <DesktopIcon href='/blog' label='Blog' icon='article' />
         </nav>
         <nav class='desktop-icons desktop-icons-right' aria-label='More'>
+          <DesktopIcon href='/resume' label='Resume' icon='file-cv' />
           <DesktopIcon href='/socials' label='Socials' icon='share' />
           <DesktopIcon href='/hobbies' label='Hobbies' icon='ball-basketball' />
           <DesktopIcon href='/lobby' label='Lobby' icon='armchair' />
@@ -114,6 +116,17 @@ const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE}`;
         </div>
 
         <footer class='desktop-footer'>
+          <p
+            class='desktop-weather'
+            data-weather
+            data-place={WEATHER_LOCATION.name}
+            data-lat={WEATHER_LOCATION.latitude}
+            data-lon={WEATHER_LOCATION.longitude}
+            data-tz={WEATHER_LOCATION.timeZone}
+            aria-live='polite'
+            hidden
+          >
+          </p>
           <p>
             © {year} {SITE_TITLE}
           </p>
@@ -129,8 +142,10 @@ const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE}`;
       import { initDesktop } from "../scripts/desktop";
       import { initAsciiBackground } from "../scripts/ascii-background";
       import { initThemePicker } from "../scripts/theme";
+      import { initWeather } from "../scripts/weather";
       initDesktop();
       initThemePicker();
+      initWeather();
       initAsciiBackground(
         document.getElementById("desktop-ascii") as HTMLCanvasElement,
         document.getElementById("desktop")!,

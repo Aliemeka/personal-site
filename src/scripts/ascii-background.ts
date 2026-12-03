@@ -229,11 +229,36 @@ export function initAsciiBackground(canvas: HTMLCanvasElement, surface: HTMLElem
     const rows = Math.floor(canvas.height / (CELL_H * dpr));
     if (!image.complete || !image.naturalWidth || cols < 1 || rows < 1) return;
 
-    const pRows = Math.max(1, Math.round(rows * PORTRAIT_HEIGHT));
     const aspect = image.naturalWidth / image.naturalHeight;
-    const pCols = Math.max(1, Math.round((pRows * CELL_H * aspect) / CELL_W));
+
+    // On narrow screens the icons sit in rows across the top; keep the
+    // portrait below them so their labels stay readable.
+    // On narrow screens the icons sit in rows across the top and the footer
+    // runs across the bottom; keep the portrait between them so both stay
+    // readable.
+    let reserveTop = 0;
+    let reserveBottom = 0;
+    if (surface.clientWidth < 768) {
+      const box = surface.getBoundingClientRect();
+      const iconsBottom = Math.max(
+        0,
+        ...[...surface.querySelectorAll(".desktop-icons")].map((n) => n.getBoundingClientRect().bottom - box.top),
+      );
+      const footer = surface.querySelector(".desktop-footer");
+      const footerTop = footer ? footer.getBoundingClientRect().top - box.top : box.height;
+      reserveTop = Math.ceil((iconsBottom + 12) / CELL_H);
+      reserveBottom = Math.ceil((box.height - footerTop + 8) / CELL_H);
+    }
+
+    // As tall as the space allows, but never wider than the screen.
+    let pRows = Math.max(1, Math.round((rows - reserveTop - reserveBottom) * PORTRAIT_HEIGHT));
+    let pCols = Math.max(1, Math.round((pRows * CELL_H * aspect) / CELL_W));
+    if (pCols > cols) {
+      pCols = cols;
+      pRows = Math.max(1, Math.round((pCols * CELL_W) / (CELL_H * aspect)));
+    }
     const x = Math.round((cols - pCols) / 2);
-    const y = rows - pRows;
+    const y = rows - reserveBottom - pRows;
 
     const small = document.createElement("canvas");
     small.width = pCols;
@@ -337,8 +362,24 @@ export function initAsciiBackground(canvas: HTMLCanvasElement, surface: HTMLElem
     wake();
   }
 
+  // Touch and pen: a tap sends a ripple straight away, and lifting the finger
+  // lets the letters settle (there's no hover to "leave").
+  function onDown(e: PointerEvent) {
+    if (e.pointerType === "mouse") return;
+    mouse.lastX = -1e4; // force a ripple at the touch point
+    mouse.lastT = 0;
+    onMove(e);
+  }
+
+  function onUp(e: PointerEvent) {
+    if (e.pointerType !== "mouse") onLeave();
+  }
+
   surface.addEventListener("pointermove", onMove);
   surface.addEventListener("pointerleave", onLeave);
+  surface.addEventListener("pointerdown", onDown);
+  surface.addEventListener("pointerup", onUp);
+  surface.addEventListener("pointercancel", onUp);
   image.addEventListener("load", () => {
     updateLevels();
     draw();
