@@ -3,8 +3,10 @@ import type { MarkdownInstance } from "astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import BlogCard from "../../components/BlogCard.astro";
 import { compareDates } from "../../utils";
+// Posts whose filename starts with "_" are drafts: Astro builds no page for
+// them, and they're left out here and in the RSS feed.
 const allPosts = Object.values(
-  import.meta.glob<MarkdownInstance<Record<string, any>>>("./*.md", { eager: true }),
+  import.meta.glob<MarkdownInstance<Record<string, any>>>(["./*.md", "!./_*.md"], { eager: true }),
 );
 ---
 

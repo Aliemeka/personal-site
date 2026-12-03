@@ -2,11 +2,11 @@ import rss from "@astrojs/rss";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../config";
 
 /**
- * The RSS feed at /rss.xml: every blog post, plus the projects whose
- * frontmatter sets `rss: true`, newest first.
+ * The RSS feed at /rss.xml: every published blog post (drafts start with
+ * "_"), plus the projects whose frontmatter sets `rss: true`, newest first.
  */
 export function GET(context) {
-  const posts = Object.values(import.meta.glob("./blog/*.{md,mdx}", { eager: true }));
+  const posts = Object.values(import.meta.glob(["./blog/*.{md,mdx}", "!./blog/_*"], { eager: true }));
   const projects = Object.values(import.meta.glob("./projects/*.md", { eager: true })).filter(
     (page) => page.frontmatter?.rss === true,
   );
