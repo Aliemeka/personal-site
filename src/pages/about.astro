@@ -1,16 +1,15 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import Carousel from "../components/Carousel.astro";
 ---
 
-<MainLayout title="About" windowTitle="About" width={1040}>
+<MainLayout title='About' windowTitle='About' width={1040}>
   <header class='px-6 pt-10 @2xl:px-14 @2xl:pt-14'>
-    <h1
-      class='flex flex-wrap text-slate-200 gap-x-4 text-5xl @lg:text-6xl @2xl:text-7xl @4xl:text-8xl @5xl:text-[115px] text-left max-w-screen-lg'
-    >
-      <span class='animate-fade-in-up'>Sensationally{" "}</span>
-      <span class='animate-fade-in-up' style={{ animationDelay: "200ms" }}
-        >Awkward</span
-      >
+    <h1 class='flex flex-wrap text-slate-200 gap-x-4 text-5xl @lg:text-6xl @2xl:text-7xl @4xl:text-8xl @5xl:text-[115px] text-left max-w-screen-lg'>
+      <span class='animate-fade-in-up'>Sensationally </span>
+      <span class='animate-fade-in-up' style={{ animationDelay: "200ms" }}>
+        Awkward
+      </span>
     </h1>
     {/*
       Cropped to landscape by Cloudinary (c_crop): the full width of the photo,
@@ -37,12 +36,11 @@ import MainLayout from "../layouts/MainLayout.astro";
       style={{ animationDelay: "400ms", animationFillMode: "both" }}
     >
       When I was 6, a young man in a white rolled-up shirt and black trousers
-      came to my school to tell us about computers. He called himself <b
-        >"Mr Speak-up"</b
-      > and said the computer was a magical device that could teach you anything.
-      He told us about <strong>Bill Gates</strong>, the creator of Windows, and
-      how one invention changed the world. I left with more questions than I
-      could hold.
+      came to my school to tell us about computers. He called himself{" "}
+      <b>"Mr Speak-up"</b> and said the computer was a magical device that could
+      teach you anything. He told us about <strong>Bill Gates</strong>, the
+      creator of Windows, and how one invention changed the world. I left with
+      more questions than I could hold.
     </p>
     <p
       class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
@@ -79,7 +77,8 @@ import MainLayout from "../layouts/MainLayout.astro";
         class='w-full h-auto rounded-2xl'
       />
       <figcaption class='mt-3 text-sm text-slate-400'>
-        Around November 2005. That's me on the far right, in the blue sweater vest.
+        Around November 2005. That's me on the far right, in the blue sweater
+        vest.
       </figcaption>
     </figure>
     <p
@@ -91,6 +90,201 @@ import MainLayout from "../layouts/MainLayout.astro";
       level. My fascination with computers kept growing too: I started writing
       programs in Fortran and QBASIC, and built a couple of small games with
       both.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "900ms", animationFillMode: "both" }}
+    >
+      In September 2013, I started at Covenant University, where I studied
+      Industrial Physics. It was a course full of interesting, real-world
+      science: we studied things like weather conditions and the quality of
+      soil, and I specialised in Electronics and I.T. Applications, where
+      physics and computers finally met for me.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1000ms", animationFillMode: "both" }}
+    >
+      I came back from my industrial attachment really good at working with
+      microcontrollers, and I started using Arduinos to build lots of fun
+      projects. They ranged from making a little LED blink to a system that
+      stops a person from driving if they've had too much alcohol.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1100ms", animationFillMode: "both" }}
+    >
+      All of that came together in my final year project: an IoT pulse oximeter
+      that tracked a person's heart rate over time and sent the readings to the
+      cloud, so patients could be monitored remotely. I graduated in 2017 as the
+      best graduating student in Electronics and I.T. Applications.
+    </p>
+    <figure
+      class='!mt-8 animate-fade-in-up'
+      style={{ animationDelay: "1200ms", animationFillMode: "both" }}
+    >
+      <img
+        src="https://res.cloudinary.com/emekadinary/image/upload/c_scale,w_1600/q_60/v1796318192/emeka's%20blog/98e62701-f11c-401f-91ba-6021e26670ba.webp"
+        alt='Graduating students in green Covenant University gowns celebrating outdoors under the trees, one in front with his arms flung wide, mouth open in excitement.'
+        width='1600'
+        height='1200'
+        loading='lazy'
+        decoding='async'
+        class='w-full h-auto rounded-2xl'
+      />
+      <figcaption class='mt-3 text-sm text-slate-400'>
+        Graduation day at Covenant University, 2017.
+      </figcaption>
+    </figure>
+    <p
+      class='!mt-8 text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1300ms", animationFillMode: "both" }}
+    >
+      Straight after graduating, I enrolled in a bootcamp where I learned
+      Python, then went on to machine learning and deep learning. I worked with
+      algorithms like Naive Bayes and random forests, and wrote my own
+      backpropagation from scratch, which brought my model's error down from 30%
+      to 0.3%.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1400ms", animationFillMode: "both" }}
+    >
+      From there, I turned my passion for building towards web and mobile apps.
+      My first role was as a front-end developer at a startup, Blinqpay. Next
+      came Tenece, where I learned a lot: it's where I was trained in how to
+      work, and where I got most of my backend experience. Then I joined{" "}
+      <a
+        href='https://onboard.xyz'
+        target='_blank'
+        rel='noopener'
+        class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
+      >
+        Onboard
+      </a>
+      , where I helped democratize financial access.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1500ms", animationFillMode: "both" }}
+    >
+      Along the way, I started{" "}
+      <a
+        href='https://thedomeacademy.com'
+        target='_blank'
+        rel='noopener'
+        class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
+      >
+        Dome Academy
+      </a>
+      . I realised that a lot of people have the skills but not the exposure:
+      they don't know how to meet the right people or find the mentorship they
+      need. Dome Academy is there to close that gap, and we've run lots of
+      programmes through it, from buildathons and webinar series to cohorts and
+      more.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1600ms", animationFillMode: "both" }}
+    >
+      Right now, I'm building{" "}
+      <a
+        href='https://spit.sh'
+        target='_blank'
+        rel='noopener'
+        class='text-slate-400 underline hover:text-slate-200 underline-offset-2 duration-200'
+      >
+        Spit.sh
+      </a>
+      , which I think will be the most awesome URL shortener I've ever seen. I'm
+      also working on research and development, building products that help
+      people with their research.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1700ms", animationFillMode: "both" }}
+    >
+      I also speak at all kinds of conferences and events, from Google Developer
+      Groups (GDG) meetups to events on employment and job hunting,
+      conversations about AI and much more. Every week, I host a Twitter Space
+      called The Grind (#TheGrind).
+    </p>
+    <Carousel
+      class='!mt-8 animate-fade-in-up'
+      style={{
+        animationDelay: "1800ms",
+        animationFillMode: "both",
+      }}
+      label='Photos of Emeka speaking at Google I/O Extended Enugu 2024'
+      caption='Speaking at Google I/O Extended Enugu 2024, a GDG event.'
+      slides={[
+        {
+          src: "https://res.cloudinary.com/emekadinary/image/upload/c_scale,w_1600/f_auto,q_auto/v1796319219/emeka's%20blog/gdg_photo_cckq0c.jpg",
+          alt: "Emeka seated on stage with a microphone, mid-answer, beside another panellist, with the Google I/O Extended Enugu 2024 logo in the corner.",
+          width: 1600,
+          height: 1200,
+        },
+        {
+          src: "https://res.cloudinary.com/emekadinary/image/upload/q_56/v1796319220/emeka's%20blog/gdg_photo2_zxh1se.webp",
+          alt: "Emeka speaking into a microphone at Google I/O Extended Enugu 2024, in a black cap and a colourful patterned jacket with a name tag.",
+          width: 1440,
+          height: 1085,
+        },
+      ]}
+    />
+    <p
+      class='!mt-8 text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "1900ms", animationFillMode: "both" }}
+    >
+      On the side, I'm getting into farming, looking at greenhouse farming and
+      mushroom production at scale.
+    </p>
+    <p
+      class='text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "2000ms", animationFillMode: "both" }}
+    >
+      I'm married to the love of my life, Deborah, and we're in for the best
+      adventures of our lives. I'm looking forward to the best the world has to
+      give.
+    </p>
+    <Carousel
+      class='!mt-8 animate-fade-in-up'
+      style={{ animationDelay: "2100ms", animationFillMode: "both" }}
+      label="Photos from Emeka and Deborah's weddings"
+      aspect='4 / 5'
+      slides={[
+        {
+          src: "https://res.cloudinary.com/emekadinary/image/upload/c_scale,w_1200/q_69/v1796320993/wedding_photos/trad-photo_vxzmet.webp",
+          alt: "Emeka and Deborah at their traditional wedding, in matching cream outfits printed with orange lion heads. He wears a black cap and glasses and smiles down at her; she beams, with coral beads in her hair and a white feather stole.",
+          width: 1200,
+          height: 1565,
+        },
+        {
+          src: "https://res.cloudinary.com/emekadinary/image/upload/c_scale,w_1600/q_59/v1796320345/wedding_photos/wed-photo_xkhzf6.webp",
+          alt: "Emeka in a beige suit holding hands with Deborah, who is smiling up at him in a beaded white dress, outdoors among trees and orange flowers.",
+          width: 1600,
+          height: 1067,
+          position: "62% center",
+        },
+      ]}
+    >
+      <Fragment slot='caption'>
+        Photos by{" "}
+        <a
+          href='https://www.instagram.com/daniel_fotocraft'
+          target='_blank'
+          rel='noopener'
+          class='underline underline-offset-2 hover:text-slate-200 duration-200'
+        >@daniel_fotocraft</a>.
+      </Fragment>
+    </Carousel>
+    <p
+      class='!mt-8 text-slate-300 @4xl:text-lg text-pretty animate-fade-in-up'
+      style={{ animationDelay: "2200ms", animationFillMode: "both" }}
+    >
+      When I'm not building, you'll find me doing the things I love: tinkering
+      with hardware, writing Rust, writing on my blog, chatting with people on
+      The Grind, learning about farming and spending time with Deborah.
     </p>
   </article>
 </MainLayout>

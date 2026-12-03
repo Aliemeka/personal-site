@@ -971,3 +971,65 @@
   box-shadow: inset 0 0 90px rgb(0 0 0 / 0.45);
 }
 
+
+/* ---------- Carousel (no arrows or dots: swipe, scroll or drag) ----------
+   Every photo is as wide as the text column. The track bleeds past the
+   column to the window's right edge (--carousel-bleed, measured in
+   carousel.ts), so on desktop the next photo sits alongside the first. */
+
+.carousel {
+  container-type: inline-size;
+  margin: 0;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  margin-right: calc(-1 * var(--carousel-bleed, 0px));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Everything fits: nothing to drag, so no grab cursor. */
+.carousel.is-static .carousel-track {
+  cursor: default;
+}
+
+/* While the mouse drags, follow the pointer exactly; snap again on release. */
+.carousel-track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.carousel-slide {
+  flex: 0 0 100cqw;
+  scroll-snap-align: start;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--carousel-aspect, 4 / 3);
+  object-fit: cover;
+  border-radius: 1rem;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}

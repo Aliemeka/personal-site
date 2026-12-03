@@ -11,6 +11,7 @@
  */
 
 import { initBounce } from "./dvd-bounce";
+import { initCarousels } from "./carousel";
 
 type Page = {
   html: string;
@@ -178,6 +179,7 @@ function fill(win: Win, path: string, page: Page) {
   win.el.setAttribute("aria-label", page.title);
   initToc(win);
   initBounce(win.body);
+  initCarousels(win.body);
   addCopyButtons(win.body);
 }
 
@@ -731,6 +733,7 @@ export function initDesktop() {
     if (!restoreGeometry(win)) place(win);
     initToc(win);
     initBounce(win.body);
+    initCarousels(win.body);
     addCopyButtons(win.body);
     setActive(win);
   }

@@ -1,0 +1,74 @@
+---
+/**
+ * A photo carousel with no arrows or dots: swipe, scroll sideways or drag
+ * with the mouse, and each photo snaps into place. Photos are as wide as
+ * the text column, and the track runs on to the window's edge, so on
+ * desktop the next photo shows alongside (see desktop.css).
+ * Mouse dragging lives in src/scripts/carousel.ts, which the window manager
+ * runs for content loaded into a window.
+ */
+export interface Slide {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** object-position for the crop, e.g. "60% center". */
+  position?: string;
+}
+
+interface Props {
+  slides: Slide[];
+  label: string;
+  /** Plain-text caption; or pass markup in a slot named "caption". */
+  caption?: string;
+  /** Shape every photo is cropped to (CSS aspect-ratio). */
+  aspect?: string;
+  class?: string;
+  style?: Record<string, string>;
+}
+
+const { slides, label, caption, aspect = "4 / 3", class: className, style } = Astro.props;
+const hasCaptionSlot = Astro.slots.has("caption");
+---
+
+<figure
+  class:list={["carousel", className]}
+  style={{ ...style, "--carousel-aspect": aspect }}
+  role='region'
+  aria-roledescription='carousel'
+  aria-label={label}
+  data-carousel
+>
+  <div class='carousel-track' tabindex='0' data-carousel-track>
+    {
+      slides.map((slide, i) => (
+        <div
+          class='carousel-slide'
+          role='group'
+          aria-roledescription='slide'
+          aria-label={`${i + 1} of ${slides.length}`}
+        >
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            width={slide.width}
+            height={slide.height}
+            loading='lazy'
+            decoding='async'
+            draggable='false'
+            style={slide.position ? { objectPosition: slide.position } : undefined}
+          />
+        </div>
+      ))
+    }
+  </div>
+  {
+    hasCaptionSlot ? (
+      <figcaption class='carousel-caption'>
+        <slot name='caption' />
+      </figcaption>
+    ) : (
+      caption && <figcaption class='carousel-caption'>{caption}</figcaption>
+    )
+  }
+</figure>
