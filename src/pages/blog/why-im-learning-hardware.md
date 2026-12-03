@@ -6,7 +6,7 @@ description: "As a software developer, I've always been fascinated by how things
 author: "Emeka Allison"
 image:
   url: "https://res.cloudinary.com/emekadinary/image/upload/q_45/v1736425231/emeka's%20blog/learning-hardware-2025_rhafma.png"
-  alt: "Do Hard Things"
+  alt: "Cover art: \"Why I'm Learning Hardware in 2025\" in yellow capitals beside a close-up of a circuit board and its processor chip"
 tags: ["hardware", "learning", "technology", "development"]
 ---
 

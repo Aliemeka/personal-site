@@ -30,7 +30,7 @@ interface Props {
       src={Astro.props.image.url}
       width={1200}
       height={675}
-      class='w-full h-auto bg-white rounded-lg aspect-[4/3'
+      class='w-full h-auto bg-white rounded-lg'
       alt={Astro.props.image.alt}
     />
   </div>
@@ -49,7 +49,7 @@ interface Props {
   <a
     rel='noopener noreferrer'
     href={Astro.props.url}
-    class='mt-5 self-start inline-flex items-center py-1 space-x-2 text-sm dark:text-blue-400'
+    class='mt-5 self-start inline-flex items-center py-1 space-x-2 text-sm text-[var(--link-hover)] hover:underline hover:underline-offset-4'
   >
     <span>Read more</span>
     <svg

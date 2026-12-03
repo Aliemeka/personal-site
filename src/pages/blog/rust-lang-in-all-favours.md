@@ -6,7 +6,7 @@ description: "Rust is a systems programming language that embodies the best acce
 author: "Emeka Allison"
 image:
   url: "https://res.cloudinary.com/emekadinary/image/upload/q_53/v1782167853/emeka's%20blog/Rust_in_all_Flavours_hklp0w.webp"
-  alt: "Tech is not an Industry"
+  alt: "Cover art: \"Rust Lang in all Flavours\" in bold white slab letters beside the Rust gear logo, on a dark rust-brown textured background"
 tags:
   ["systems-programming", "Rust", "language", "programming", "computer science"]
 ---
