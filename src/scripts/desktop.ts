@@ -247,6 +247,9 @@ function setActive(win: Win | null) {
 const isNotFound = (win: Win) => !!win.body.querySelector("[data-not-found]");
 
 function focus(win: Win, { updateUrl = true } = {}) {
+  // Already in front: nothing to do. Pointerdown on a window lands here on
+  // every tap, so this keeps taps from touching the DOM at all.
+  if (active === win && !win.minimizing && !isMinimized(win)) return;
   win.minimizing = false;
   win.el.classList.remove("is-minimized");
   if (active !== win) setActive(win);
@@ -409,6 +412,7 @@ async function open(href: string, { push = true, origin }: { push?: boolean; ori
   if (win) fill(win, path, page);
   else win = createWindow(key, path, page);
   focus(win, { updateUrl: false });
+  render(); // the window's title may have changed even if it was already in front
   syncUrl(push ? "push" : "none");
   if (isNew && origin) void zoom(win, origin, "in");
   // Move keyboard focus into the window when the user opened it.
@@ -452,31 +456,48 @@ function onDocumentClick(e: MouseEvent) {
 
 /* ------------------------------------------------------------ chrome */
 
+function onTaskbarClick(e: MouseEvent) {
+  const btn = (e.target as Element).closest<HTMLButtonElement>(".taskbar-item");
+  const win = btn && wins.get(btn.dataset.key!);
+  if (!btn || !win) return;
+  if (win === active && !isLocked(win)) return minimize(win);
+  const from = btn.getBoundingClientRect();
+  const wasHidden = isMinimized(win) || !!win.minimizing;
+  focus(win);
+  if (wasHidden) void zoom(win, from, "in");
+}
+
+/**
+ * Sync the taskbar with the open windows. Existing buttons are updated in
+ * place rather than rebuilt: iOS Safari drops a tap's click when new
+ * tappable elements appear while the finger is down (it treats the tap as a
+ * hover that revealed content), so a rebuild here would swallow taps on
+ * window buttons.
+ */
 function render() {
-  taskbar.replaceChildren(
-    ...order.map((key) => {
-      const win = wins.get(key)!;
-      const btn = document.createElement("button");
+  const existing = new Map(
+    [...taskbar.querySelectorAll<HTMLButtonElement>(".taskbar-item")].map((btn) => [btn.dataset.key!, btn]),
+  );
+  order.forEach((key, i) => {
+    const win = wins.get(key)!;
+    let btn = existing.get(key);
+    existing.delete(key);
+    if (!btn) {
+      btn = document.createElement("button");
       btn.type = "button";
       btn.className = "taskbar-item";
-      btn.classList.toggle("is-active", win === active);
-      btn.classList.toggle("is-minimized", isMinimized(win));
-      btn.setAttribute("aria-pressed", String(win === active));
       btn.dataset.key = key;
-      const label = document.createElement("span");
-      label.textContent = SECTION_LABELS[key] ?? win.title;
-      btn.append(label);
-      btn.title = win.title;
-      btn.addEventListener("click", () => {
-        if (win === active && !isLocked(win)) return minimize(win);
-        const from = btn.getBoundingClientRect();
-        const wasHidden = isMinimized(win) || !!win.minimizing;
-        focus(win);
-        if (wasHidden) void zoom(win, from, "in");
-      });
-      return btn;
-    }),
-  );
+      btn.append(document.createElement("span"));
+    }
+    if (taskbar.children[i] !== btn) taskbar.insertBefore(btn, taskbar.children[i] ?? null);
+    const label = SECTION_LABELS[key] ?? win.title;
+    if (btn.firstElementChild!.textContent !== label) btn.firstElementChild!.textContent = label;
+    btn.title = win.title;
+    btn.classList.toggle("is-active", win === active);
+    btn.classList.toggle("is-minimized", isMinimized(win));
+    btn.setAttribute("aria-pressed", String(win === active));
+  });
+  existing.forEach((btn) => btn.remove());
 
   document.querySelectorAll<HTMLAnchorElement>("[data-desktop-icon]").forEach((icon) => {
     const key = keyFor(normalizePath(new URL(icon.href).pathname));
@@ -718,6 +739,7 @@ export function initDesktop() {
   history.replaceState({ desktop: true }, "", location.href);
   window.addEventListener("popstate", () => void open(location.href, { push: false }));
   document.addEventListener("click", onDocumentClick);
+  taskbar.addEventListener("click", onTaskbarClick);
   document.addEventListener("keydown", onKeydown);
   document.addEventListener("click", (e) => void onCopyClick(e));
   document.querySelectorAll("[data-prefetch]").forEach((a) => {

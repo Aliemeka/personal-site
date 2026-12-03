@@ -74,9 +74,11 @@
   text-overflow: ellipsis;
 }
 
-.taskbar-item:hover {
-  background: rgb(var(--fg-rgb) / 0.06);
-  color: var(--ink);
+@media (hover: hover) {
+  .taskbar-item:hover {
+    background: rgb(var(--fg-rgb) / 0.06);
+    color: var(--ink);
+  }
 }
 
 .taskbar-item.is-active {
@@ -360,13 +362,21 @@
   transition: background-color 120ms, color 120ms;
 }
 
-.window-btn:hover {
-  background: rgb(var(--fg-rgb) / 0.1);
-  color: var(--ink);
+/* Hover only where there's a real pointer; on touch screens :hover sticks
+   after a tap. */
+@media (hover: hover) {
+  .window-btn:hover {
+    background: rgb(var(--fg-rgb) / 0.1);
+    color: var(--ink);
+  }
+
+  .window-btn-close:hover {
+    background: rgb(244 63 94 / 0.85);
+  }
 }
 
-.window-btn-close:hover {
-  background: rgb(244 63 94 / 0.85);
+.window-btn:active {
+  background: rgb(var(--fg-rgb) / 0.14);
 }
 
 .window-btn svg {
