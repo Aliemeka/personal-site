@@ -1,15 +1,115 @@
 ---
+/**
+ * The Lobby: a sidebar of sections and the chosen one on the right.
+ *
+ * Choosing a section checks a hidden radio input, and CSS (lobby.css) shows
+ * the matching panel, so switching works even though page scripts never run
+ * inside a window. src/scripts/lobby.ts (started by the window manager)
+ * adds what needs JavaScript: the growing ASCII garden, and loading the
+ * YouTube players only while their section is open.
+ */
 import MainLayout from "../layouts/MainLayout.astro";
+import { books, finds, LOFI_VIDEO, WISDOM_VIDEO } from "../data/lobby";
+
+const sections = [
+  { id: "books", label: "Books I love" },
+  { id: "finds", label: "Great Finds" },
+  { id: "garden", label: "Watch Grass Grow" },
+  { id: "wisdom", label: "Video for wisdom" },
+];
 ---
 
-<MainLayout title='Lobby' windowTitle='Lobby' width={560} fit>
-  <section class='px-6 py-8 @md:px-10 @md:py-10'>
-    <h1 class='text-4xl @md:text-5xl text-slate-200 animate-fade-in-up'>Lobby</h1>
-    <p
-      class='mt-4 text-slate-400 animate-fade-in-up'
-      style={{ animationDelay: "150ms", animationFillMode: "both" }}
-    >
-      Pull up a chair. Coming soon.
-    </p>
-  </section>
+<MainLayout title='Lobby' windowTitle='Lobby' width={1040}>
+  <div class='lobby' data-lobby>
+    {
+      sections.map((section, i) => (
+        <input
+          type='radio'
+          name='lobby-section'
+          id={`lobby-${section.id}`}
+          class='lobby-radio'
+          value={section.id}
+          checked={i === 0}
+        />
+      ))
+    }
+
+    <nav class='lobby-sidebar' aria-label='Lobby'>
+      <h2 class='lobby-title'>Lobby</h2>
+      <ul class='lobby-tabs'>
+        {
+          sections.map((section) => (
+            <li>
+              <label class='lobby-tab' for={`lobby-${section.id}`}>
+                {section.label}
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class='lobby-main'>
+      <section class='lobby-panel' data-panel='books' aria-label='Books I love'>
+        <ul class='book-list'>
+          {
+            books.map((book) => (
+              <li class='book'>
+                <h3 class='book-title'>
+                  {book.title} <span class='book-author'>by {book.author}</span>
+                </h3>
+                <img
+                  class='book-cover'
+                  src={book.cover}
+                  alt={`Cover of ${book.title} by ${book.author}`}
+                  width='200'
+                  height='300'
+                  loading='lazy'
+                  decoding='async'
+                />
+                <p class='book-description'>{book.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class='lobby-panel' data-panel='finds' aria-label='Great Finds'>
+        <h3 class='lobby-heading'>Great Finds</h3>
+        <p class='lobby-intro'>Articles, videos and inspiration I keep coming back to.</p>
+        {
+          finds.length ? (
+            <ul class='find-list'>
+              {finds.map((find) => (
+                <li>
+                  <a class='find' href={find.url} target='_blank' rel='noopener'>
+                    <span class='find-kind'>{find.kind}</span>
+                    <span class='find-title'>{find.title}</span>
+                    {find.note && <span class='find-note'>{find.note}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class='lobby-empty'>Nothing here yet. Check back soon.</p>
+          )
+        }
+      </section>
+
+      <section class='lobby-panel' data-panel='garden' aria-label='Watch Grass Grow'>
+        <h3 class='lobby-heading'>Watch Grass Grow</h3>
+        <p class='lobby-intro'>Put your feet up. The garden takes its time.</p>
+        <pre class='garden' role='img' aria-label='An ASCII garden where plants slowly sprout, grow, bloom and wither, with grass swaying in the breeze.' data-garden></pre>
+        <div class='lobby-player lobby-player-small' data-embed={LOFI_VIDEO} data-embed-title='Lofi Girl: lofi hip hop radio'>
+        </div>
+        <p class='lobby-credit'>Music: Lofi Girl's lofi hip hop radio, on YouTube.</p>
+      </section>
+
+      <section class='lobby-panel' data-panel='wisdom' aria-label='Video for wisdom'>
+        <h3 class='lobby-heading'>Video for wisdom</h3>
+        <p class='lobby-intro'>The most important lesson I've ever learned. Sound on.</p>
+        <div class='lobby-player' data-embed={WISDOM_VIDEO} data-embed-title='Video for wisdom'></div>
+      </section>
+    </div>
+  </div>
 </MainLayout>

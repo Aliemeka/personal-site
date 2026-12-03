@@ -12,6 +12,7 @@
 
 import { initBounce } from "./dvd-bounce";
 import { initCarousels } from "./carousel";
+import { initLobby } from "./lobby";
 
 type Page = {
   html: string;
@@ -180,6 +181,7 @@ function fill(win: Win, path: string, page: Page) {
   initToc(win);
   initBounce(win.body);
   initCarousels(win.body);
+  initLobby(win.body);
   addCopyButtons(win.body);
 }
 
@@ -734,6 +736,7 @@ export function initDesktop() {
     initToc(win);
     initBounce(win.body);
     initCarousels(win.body);
+    initLobby(win.body);
     addCopyButtons(win.body);
     setActive(win);
   }
