@@ -12,12 +12,7 @@ const links: { label: string; handle: string; href: string; icon: IconName }[] =
   },
   { label: "GitHub", handle: "Aliemeka", href: "https://github.com/Aliemeka", icon: "brand-github" },
   { label: "Email", handle: "emekaallison4@gmail.com", href: "mailto:emekaallison4@gmail.com", icon: "mail" },
-  {
-    label: "Resume",
-    handle: "View on Notion",
-    href: "https://emekaallison.notion.site/Chukwuemeka-Allison-ea35b04285ad4aa3a5c6ee46e271d18f",
-    icon: "file-cv",
-  },
+  { label: "Resume", handle: "View or download as PDF", href: "/resume", icon: "file-cv" },
 ];
 ---
 
@@ -33,7 +28,7 @@ const links: { label: string; handle: string; href: string; icon: IconName }[] =
           >
             <a
               href={link.href}
-              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
               rel='noopener'
               class='group flex items-center gap-4 py-4 text-slate-300 hover:text-white duration-200'
             >

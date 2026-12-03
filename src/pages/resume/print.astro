@@ -1,0 +1,87 @@
+---
+/**
+ * Printable resume: plain black on white, sized for A4. public/resume.pdf is
+ * generated from this page (scripts/build-resume-pdf.mjs), and the Resume
+ * window's "Print" link opens it. Not meant to be indexed.
+ */
+import ResumeDocument from "../../components/resume/ResumeDocument.astro";
+import { resume } from "../../data/resume";
+import "../../styles/global.css";
+import "../../styles/resume.css";
+---
+
+<!doctype html>
+<html lang='en'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width,initial-scale=1' />
+    <meta name='robots' content='noindex' />
+    <title>{resume.name} | Resume</title>
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      href='https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Young+Serif&display=swap'
+      rel='stylesheet'
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 16mm;
+      }
+
+      html,
+      body {
+        margin: 0;
+        background: #fff;
+      }
+
+      body {
+        padding: 40px 24px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+        }
+      }
+
+      :global(.resume) {
+        --resume-ink: #0f172a;
+        --resume-body: #1e293b;
+        --resume-muted: #64748b;
+        --resume-rule: #e2e8f0;
+        --resume-link: #0f172a;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      :global(.resume-name) {
+        font-size: 2rem;
+      }
+
+      :global(.resume-section) {
+        margin-top: 18px;
+      }
+
+      /* Long entries may flow onto the next page, but a heading always stays
+         with what follows it, and a bullet is never split. */
+      :global(.resume-section h2),
+      :global(.resume-entry-head),
+      :global(.resume-org),
+      :global(.resume-entry-summary) {
+        break-after: avoid;
+      }
+
+      :global(.resume-entry li),
+      :global(.resume-skills div) {
+        break-inside: avoid;
+      }
+    </style>
+  </head>
+  <body>
+    <ResumeDocument />
+  </body>
+</html>

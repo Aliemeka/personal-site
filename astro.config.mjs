@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://emekaallison.com",
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/resume/print") })],
   image: {
     domains: [],
     service: { entrypoint: "astro/assets/services/sharp" },

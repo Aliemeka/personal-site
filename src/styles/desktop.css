@@ -209,6 +209,23 @@
   margin: 0;
 }
 
+.desktop-footer .desktop-weather {
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+/* Let finger drags on the bare desktop drive the ASCII ripples instead of
+   panning or zooming the page. Windows scroll on their own. */
+.desktop {
+  touch-action: none;
+}
+
+/* Windows take focus as a landing spot for keyboard users; their contents
+   show the focus ring, not the whole window. */
+.window:focus {
+  outline: none;
+}
+
 .desktop-windows {
   position: absolute;
   z-index: 2;
@@ -901,5 +918,27 @@
 
   .project-preview {
     padding: 40px;
+  }
+}
+
+/* ---------- Home window: fit the headline to the screen height ---------- */
+
+/* 115px on tall screens, scaling down with the screen height (and window
+   width) so the whole intro fits without scrolling on laptops. */
+.home-headline {
+  font-size: clamp(2.75rem, min(12cqw, 10.5vh), 115px);
+  line-height: 1.1;
+}
+
+@media (max-height: 820px) {
+  .home-intro {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  /* Wider paragraphs mean fewer lines. */
+  .home-copy {
+    width: auto;
+    max-width: 75ch;
   }
 }

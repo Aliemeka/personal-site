@@ -1,0 +1,26 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ResumeDocument from "../components/resume/ResumeDocument.astro";
+import TablerIcon from "../components/TablerIcon.astro";
+---
+
+<MainLayout
+  title='Resume'
+  description='Resume of Chukwuemeka Allison, senior product engineer.'
+  windowTitle='Resume'
+  width={860}
+>
+  <div class='resume-toolbar'>
+    <a href='/resume.pdf' download='Chukwuemeka-Allison-Resume.pdf'>
+      <TablerIcon name='download' size={18} />
+      Download PDF
+    </a>
+    <a href='/resume/print' target='_blank' rel='noopener'>
+      <TablerIcon name='printer' size={18} />
+      Print
+    </a>
+  </div>
+  <div class='px-6 py-8 @2xl:px-12 @2xl:py-10'>
+    <ResumeDocument />
+  </div>
+</MainLayout>

@@ -6,3 +6,11 @@ export const SITE_TITLE = "Emeka Allison";
 export const SITE_TAGLINE = "Product Developer";
 export const SITE_DESCRIPTION =
   "I love building in public and collaborating with different people";
+
+/** Shown in the desktop's corner: local time and live weather (Open-Meteo). */
+export const WEATHER_LOCATION = {
+  name: "Enugu",
+  latitude: 6.4584,
+  longitude: 7.5464,
+  timeZone: "Africa/Lagos",
+};

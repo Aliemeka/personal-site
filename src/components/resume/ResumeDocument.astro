@@ -1,0 +1,124 @@
+---
+/**
+ * The resume itself. Used by the Resume window (/resume, themed) and the
+ * printable page (/resume/print, plain black on white) the PDF is made from.
+ */
+import { resume, type ResumeEntry } from "../../data/resume";
+
+const sections: { heading: string; entries: ResumeEntry[] }[] = [
+  { heading: "Work experience", entries: resume.experience },
+  { heading: "Open source", entries: resume.openSource },
+];
+---
+
+<article class='resume'>
+  <header class='resume-header'>
+    <h1 class='resume-name'>{resume.name}</h1>
+    <p class='resume-headline'>{resume.headline}</p>
+    <p class='resume-location'>{resume.location}</p>
+    <ul class='resume-contact'>
+      {
+        resume.contact.map((link) => (
+          <li>
+            <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel='noopener'>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
+
+  <p class='resume-summary'>{resume.summary}</p>
+
+  {
+    sections.map(({ heading, entries }) => (
+      <section class='resume-section'>
+        <h2>{heading}</h2>
+        {entries.map((entry) => (
+          <div class='resume-entry'>
+            <div class='resume-entry-head'>
+              <h3>{entry.title}</h3>
+              <span class='resume-meta'>{entry.meta}</span>
+            </div>
+            <p class='resume-org'>
+              {entry.org}
+              {entry.link && (
+                <>
+                  {" · "}
+                  <a href={entry.link.href} target='_blank' rel='noopener'>
+                    {entry.link.label}
+                  </a>
+                </>
+              )}
+            </p>
+            {entry.summary && <p class='resume-entry-summary'>{entry.summary}</p>}
+            <ul>
+              {entry.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+
+  <section class='resume-section'>
+    <h2>Relevant projects</h2>
+    {
+      resume.projects.map((project) => (
+        <div class='resume-entry'>
+          <div class='resume-entry-head'>
+            <h3>{project.name}</h3>
+            {project.link && (
+              <a class='resume-meta' href={project.link.href} target='_blank' rel='noopener'>
+                {project.link.label}
+              </a>
+            )}
+          </div>
+          <p class='resume-org'>Tech stack: {project.stack}</p>
+          <ul>
+            {project.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class='resume-section'>
+    <h2>Technical skills</h2>
+    <dl class='resume-skills'>
+      {
+        resume.skills.map(({ group, items }) => (
+          <div>
+            <dt>{group}</dt>
+            <dd>{items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class='resume-section'>
+    <h2>Education</h2>
+    {
+      resume.education.map((entry) => (
+        <div class='resume-entry'>
+          <div class='resume-entry-head'>
+            <h3>{entry.title}</h3>
+            <span class='resume-meta'>{entry.meta}</span>
+          </div>
+          <p class='resume-org'>{entry.org}</p>
+          <ul>
+            {entry.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+</article>
