@@ -1,0 +1,47 @@
+---
+const THEMES = [
+  { id: "dark", label: "Dark", colors: ["#0f172a", "#e2e8f0"] },
+  { id: "light", label: "Light", colors: ["#f8fafc", "#0f172a"] },
+  { id: "candy", label: "Candy", colors: ["#ffc2dc", "#db2777"] },
+  { id: "glim", label: "Glim", colors: ["#fbf5cc", "#2e7d32"] },
+] as const;
+
+const swatch = (colors: readonly string[]) =>
+  `background: linear-gradient(135deg, ${colors[0]} 0 50%, ${colors[1]} 50% 100%)`;
+---
+
+<div class='theme-picker'>
+  <button
+    type='button'
+    class='theme-button'
+    popovertarget='theme-menu'
+    aria-haspopup='menu'
+    aria-label='Change theme'
+  >
+    <span class='theme-swatch' data-theme-swatch style={swatch(THEMES[0].colors)}></span>
+    <span data-theme-label>{THEMES[0].label}</span>
+    <svg class='theme-chevron' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 9l6 6l6 -6'></path></svg>
+  </button>
+
+  <div id='theme-menu' popover class='theme-menu' role='menu' aria-label='Theme'>
+    {
+      THEMES.map((theme) => (
+        <button
+          type='button'
+          role='menuitemradio'
+          class='theme-option'
+          aria-checked='false'
+          data-theme-option={theme.id}
+          data-theme-name={theme.label}
+          data-swatch={swatch(theme.colors)}
+        >
+          <span class='theme-swatch' style={swatch(theme.colors)} />
+          <span class='theme-option-label'>{theme.label}</span>
+          <svg class='theme-check' viewBox='0 0 24 24' aria-hidden='true'>
+            <path d='M5 12l5 5l10 -10' />
+          </svg>
+        </button>
+      ))
+    }
+  </div>
+</div>

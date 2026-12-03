@@ -1,21 +1,24 @@
 ---
+import type { MarkdownInstance } from "astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
 // Get all project posts
-const allProjects = await Astro.glob('./*.md');
+const allProjects = Object.values(
+  import.meta.glob<MarkdownInstance<Record<string, any>>>("./*.md", { eager: true }),
+);
 const sortedProjects = allProjects.sort(
   (a, b) => new Date(b.frontmatter.pubDate).valueOf() - new Date(a.frontmatter.pubDate).valueOf()
 );
 ---
 
-<MainLayout>
-  <div class="min-h-screen px-6 sm:px-8 py-20 sm:py-24 lg:py-32 md:px-20 relative z-20 flex flex-col items-center">
+<MainLayout title="Projects | Emeka Allison" windowTitle="Projects" width={920}>
+  <div class="px-6 py-8 @2xl:px-12 @2xl:py-12 flex flex-col items-center">
     <div class="w-full max-w-4xl">
-      <h1 class="text-slate-200 text-4xl sm:text-5xl md:text-6xl !mb-12 font-semibold">
+      <h1 class="text-slate-200 text-4xl @2xl:text-5xl !mb-10 font-semibold">
         My Projects
       </h1>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-6">
         {sortedProjects.map((project, index) => {
           const filePath = project.file || '';
           const slug = filePath.split('/').pop()?.split('.').shift() || '';
@@ -25,7 +28,7 @@ const sortedProjects = allProjects.sort(
               class="border border-slate-700/60 rounded-xl p-6 flex flex-col gap-4 hover:border-slate-500/70 transition duration-200 animate-fade-in-up"
               style={`animation-delay: ${index * 100}ms`}
             >
-              <h2 class="text-slate-200 text-xl sm:text-2xl" transition:name={`title-${slug}`}>
+              <h2 class="text-slate-200 text-xl @2xl:text-2xl" transition:name={`title-${slug}`}>
                 <a href={`/projects/${slug}`} class="hover:text-indigo-400 transition duration-200">
                   {project.frontmatter.title}
                 </a>

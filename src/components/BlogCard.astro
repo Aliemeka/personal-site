@@ -16,32 +16,32 @@ interface Props {
 ---
 
 <article
-  class='pt-6 pb-4 space-y-2 max-w-screen-lg animate-fade-in-up'
+  class='flex flex-col pt-8 pb-10 max-w-screen-lg animate-fade-in-up'
   style={`animation-delay: ${(Astro.props.index ?? 0) * 100}ms`}
 >
-  <div transition:name={`image-${Astro.props.url.split('/').pop()}`}>
+  <div class='mb-6' transition:name={`image-${Astro.props.url.split('/').pop()}`}>
     <Image
       src={Astro.props.image.url}
-      class='w-full h-auto bg-white mb-4 rounded-lg aspect-[4/3'
+      class='w-full h-auto bg-white rounded-lg aspect-[4/3'
       alt={Astro.props.image.alt}
     />
   </div>
-  <span class='text-slate-400' transition:name={`date-${Astro.props.url.split('/').pop()}`}>{convertDate(Astro.props.date)}</span>
-  <a href={Astro.props.url}>
+  <span class='text-sm tracking-wide text-slate-400' transition:name={`date-${Astro.props.url.split('/').pop()}`}>{convertDate(Astro.props.date)}</span>
+  <a href={Astro.props.url} class='mt-2'>
     <h1
-      class='text-3xl font-bold text-slate-200 w-4/5 hover:underline hover:underline-offset-4'
+      class='text-3xl leading-tight font-bold text-slate-200 w-4/5 hover:underline hover:underline-offset-4'
       transition:name={`title-${Astro.props.url.split('/').pop()}`}
     >
       {Astro.props.title}
     </h1>
   </a>
-  <p class='text-slate-300 w-5/6'>
+  <p class='mt-4 leading-relaxed text-slate-300 w-5/6'>
     {Astro.props.description}
   </p>
   <a
     rel='noopener noreferrer'
     href={Astro.props.url}
-    class='inline-flex items-center py-2 space-x-2 text-sm dark:text-blue-400'
+    class='mt-5 self-start inline-flex items-center py-1 space-x-2 text-sm dark:text-blue-400'
   >
     <span>Read more</span>
     <svg

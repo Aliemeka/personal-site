@@ -1,25 +1,139 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import DesktopIcon from "../components/desktop/DesktopIcon.astro";
+import Window from "../components/desktop/Window.astro";
+import ThemePicker from "../components/desktop/ThemePicker.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../config";
 import "../styles/global.css";
+import "../styles/blog.css";
+import "../styles/desktop.css";
+import "../styles/themes.css";
+
+export interface Props {
+  /** Document <title>. Defaults to the site title. */
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Text shown in the window's title bar. */
+  windowTitle: string;
+  /** Default window width in px (clamped to the screen). */
+  width?: number;
+  /** Size the window's height to its content instead of filling the desktop. */
+  fit?: boolean;
+  /** Open the window maximized. */
+  maximized?: boolean;
+  /** Window can only be closed: no minimize, maximize/restore or resize. */
+  locked?: boolean;
+}
+
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  image,
+  windowTitle,
+  width = 720,
+  fit = false,
+  maximized = false,
+  locked = false,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const windowKey = path.split("/").filter(Boolean)[0] || "home";
+const year = new Date().getFullYear();
 ---
 
-<!DOCTYPE html>
-<html lang='en'>
+<!doctype html>
+<html lang='en' data-theme='dark'>
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem("theme");
+        if (["dark", "light", "candy", "glim"].indexOf(saved) !== -1) {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    </script>
+    <BaseHead title={title} description={description} image={image} />
   </head>
-  <body
-    class='bg-gradient-to-r from-black to-gray-800 h-screen overflow-y-scroll overflow-x-hidden'
-  >
-    <Header title={SITE_TITLE} />
-    <main
-      class='min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-black to-gray-800 relative z-30 overflow-x-hidden'
-    >
-      <slot />
-    </main>
-    <Footer />
+  <body class='desktop-body'>
+    <div class='desktop-frame'>
+      <header class='desktop-topbar'>
+        <a href='/' class='desktop-brand'>
+          {SITE_TITLE}
+        </a>
+        <nav
+          class='desktop-taskbar'
+          id='taskbar'
+          aria-label='Open windows'
+        ></nav>
+        <ThemePicker />
+      </header>
+
+      <div class='desktop' id='desktop'>
+        <canvas
+          class='desktop-ascii'
+          id='desktop-ascii'
+          aria-hidden='true'
+        ></canvas>
+        <nav class='desktop-icons' aria-label='Main'>
+          <DesktopIcon href='/' label='Home' icon='home' />
+          <DesktopIcon href='/about' label='About' icon='user' />
+          <DesktopIcon href='/projects' label='Projects' icon='folder' />
+          <DesktopIcon href='/blog' label='Blog' icon='article' />
+        </nav>
+        <nav class='desktop-icons desktop-icons-right' aria-label='More'>
+          <DesktopIcon href='/socials' label='Socials' icon='share' />
+          <DesktopIcon href='/hobbies' label='Hobbies' icon='ball-basketball' />
+          <DesktopIcon href='/lobby' label='Lobby' icon='armchair' />
+        </nav>
+
+        <div class='desktop-windows' id='windows'>
+          <Window
+            windowKey={windowKey}
+            url={path}
+            title={windowTitle}
+            width={width}
+            fit={fit}
+            maximized={maximized}
+            locked={locked}
+          >
+            <div
+              class='@container'
+              data-window-content
+              data-title={windowTitle}
+              data-width={width}
+              data-fit={fit ? "true" : undefined}
+              data-maximized={maximized ? "true" : undefined}
+              data-locked={locked ? "true" : undefined}
+            >
+              <slot />
+            </div>
+          </Window>
+        </div>
+
+        <footer class='desktop-footer'>
+          <p>
+            © {year} {SITE_TITLE}
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <template id='window-template'>
+      <Window template />
+    </template>
+
+    <script>
+      import { initDesktop } from "../scripts/desktop";
+      import { initAsciiBackground } from "../scripts/ascii-background";
+      import { initThemePicker } from "../scripts/theme";
+      initDesktop();
+      initThemePicker();
+      initAsciiBackground(
+        document.getElementById("desktop-ascii") as HTMLCanvasElement,
+        document.getElementById("desktop")!,
+        "/Emeka-2.png",
+      );
+    </script>
   </body>
 </html>

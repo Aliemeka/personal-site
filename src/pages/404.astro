@@ -1,0 +1,74 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+// Low-res ASCII of the portrait (38x23), generated once from
+// public/Emeka-2.png. Two versions: light characters for dark backgrounds
+// and dark characters for light ones, so it never reads as a negative.
+const portraitDark = `
+              --------
+            ----:------
+            -::::::-:---
+            -=::---=--=+
+            #@*++@@%++%@
+            %@%%@@@@%%%%
+            *%@@@@@@@@@*
+             +@##%%*#%#-
+              +=%*+#+-::=
+             -::-:.::..-====
+          ----.......:-=-========
+       -------......:-==-----=======
+     ---------:.....-===-=-=========
+    =---------:....-=====-.-========
+    -----------...:=====----===-=====
+   ------------:..-====--=====---====
+   -------------.:-==-:-=====-:-=====
+  ---------=----::==-:-====--::-==+===
+  ---=-:---===----=-:---:---::--==+===
+ ---==-::----------.--=*##-:.::--=====
+ ------::-==+#*=-----+#*+=---=====--==
+----++*%@@@@@@%======--====+==+=======
+--:-+*#%@@@@@*========--==------===--`.slice(1);
+
+const portraitLight = `
+              ########
+            ##%#%######
+            #%%%%%%%%###
+            #*%%###*##*+
+            -.=++..:+*:.
+            :.::....::::
+            =:.........=
+             +:-=::=-:-#
+              +*-=+-+#%%*
+             #@%%@@%@@@#****
+          ####@@@@@@@%###***#****
+       #######@@@@@@%#########******
+     #########%@@@@@#**##*#*********
+    *#########%@@@@#*****%@#********
+    ###########@@@%*****####***#*****
+   ############%@@#****##*****###****
+   #############@%#**#%#****##%##****
+  ####%#########%%**#%#***###%%#******
+  ###*#%####**####*#%###%###%%##******
+ ###**#%%##########@%#*=--#%@%%##*****
+ ######%%#**+-+*#####+-=+*####****##**
+####++=:......:******##****+*******##*
+##%#+=-:.....=*#******##**######***##`.slice(1);
+---
+
+<MainLayout title='Page not found | Emeka Allison' windowTitle='404 · Page not found' maximized locked>
+  <div class='bounce-stage' data-not-found>
+    <pre data-bounce class='bounce-torso' aria-hidden='true'><span class='bounce-ascii-dark'>{portraitDark}</span><span class='bounce-ascii-light'>{portraitLight}</span></pre>
+
+    <div class='bounce-message'>
+      <h1 class='bounce-code'>404</h1>
+      <p class='mt-3 text-lg @2xl:text-xl text-slate-400'>
+        Looks like you wandered off to the ether.
+      </p>
+      <a href='/' class='mt-6 inline-block text-slate-200 underline underline-offset-4 hover:text-white'
+        >Back to the desktop</a
+      >
+    </div>
+
+    <p class='bounce-corner' data-bounce-corner aria-hidden='true'>Corner!</p>
+  </div>
+</MainLayout>

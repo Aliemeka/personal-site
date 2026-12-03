@@ -1,0 +1,68 @@
+---
+/**
+ * A desktop window. Rendered on the server for the page being visited, and
+ * also used (empty) as the template the window manager clones for new windows.
+ */
+export interface Props {
+  windowKey?: string;
+  url?: string;
+  title?: string;
+  width?: number;
+  fit?: boolean;
+  /** Open filling the desktop (the restore button still works). */
+  maximized?: boolean;
+  /** Can't be minimized, maximized/restored or resized; only closed. */
+  locked?: boolean;
+  template?: boolean;
+}
+
+const {
+  windowKey = "",
+  url = "",
+  title = "",
+  width = 720,
+  fit = false,
+  maximized = false,
+  locked = false,
+  template = false,
+} = Astro.props;
+---
+
+<section
+  class:list={['window is-active', { 'is-maximized': maximized }]}
+  role='dialog'
+  aria-label={title}
+  data-window
+  data-key={windowKey}
+  data-url={url}
+  data-fit={fit ? "true" : undefined}
+  data-locked={locked ? "true" : undefined}
+  data-template={template ? "true" : undefined}
+  style={`--win-w: ${width}px`}
+>
+  <header class='window-titlebar' data-drag-handle>
+    <span class='window-title' data-window-title>{title}</span>
+    <div class='window-controls'>
+      <button type='button' class='window-btn' data-action='minimize' aria-label='Minimize window' title='Minimize'>
+        <svg viewBox='0 0 16 16' aria-hidden='true'><path d='M3.5 8h9' /></svg>
+      </button>
+      <button
+        type='button'
+        class='window-btn window-btn-max'
+        data-action='maximize'
+        aria-label={maximized ? 'Restore window' : 'Maximize window'}
+        title={maximized ? 'Restore' : 'Maximize'}
+      >
+        <svg class='icon-max' viewBox='0 0 16 16' aria-hidden='true'><rect x='3.5' y='3.5' width='9' height='9' rx='1' /></svg>
+        <svg class='icon-restore' viewBox='0 0 16 16' aria-hidden='true'><rect x='3' y='5.5' width='7.5' height='7.5' rx='1' /><path d='M5.5 5.5V4a1 1 0 0 1 1-1H12a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1h-1.5' /></svg>
+      </button>
+      <button type='button' class='window-btn window-btn-close' data-action='close' aria-label='Close window' title='Close'>
+        <svg viewBox='0 0 16 16' aria-hidden='true'><path d='M4 4l8 8M12 4l-8 8' /></svg>
+      </button>
+    </div>
+    <span class='window-progress' aria-hidden='true'></span>
+  </header>
+  <div class='window-body' data-window-body>
+    <slot />
+  </div>
+</section>

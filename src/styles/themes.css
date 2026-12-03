@@ -1,0 +1,188 @@
+/*
+  Themes. The active theme is set as <html data-theme="…">.
+
+  Page content is written with Tailwind's slate/white colour classes. In
+  Tailwind v4 those read CSS variables (--color-slate-200 etc.), so the light
+  themes remap that scale: "slate-200" (headings in dark mode) becomes the
+  darkest ink, "slate-800" (tag backgrounds) becomes a pale tint, and so on.
+  These rules are unlayered, so they win over Tailwind's @layer theme values.
+
+  --fg-rgb is the foreground as an "r g b" triplet, used for translucent lines
+  and hover fills. --ascii-* feed the ASCII background shader.
+*/
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #0b0b0c;
+  --desk-gradient: linear-gradient(135deg, #0f172a 0%, #000 55%, #1f2937 100%);
+  --fg-rgb: 255 255 255;
+  --ink: rgb(226 232 240);
+  --ink-muted: rgb(148 163 184);
+
+  --window-bg: rgb(13 15 19 / 0.72);
+  --window-bar: rgb(21 24 30 / 0.6);
+  --window-border: rgb(255 255 255 / 0.14);
+  --window-blur: blur(10px) saturate(140%);
+  --window-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(0 0 0 / 0.4);
+
+  --icon-shadow: rgb(0 0 0 / 0.7);
+  --icon-color: #fff;
+  --label-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+
+  --accent-a: #f43f5e;
+  --accent-b: #d946ef;
+  --ascii-ink: 148 163 184;
+  --ascii-glow: 245 247 255;
+  --ascii-invert: 0;
+
+  --link: #94a3b8;
+  --link-hover: #60a5fa;
+  --link-visited: #976ff3;
+  --code-bg: #222;
+  --code-ink: rgb(234 166 8);
+  --quote-border: #999;
+  --quote-ink: #ccc;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --desk-bg: #f1f5f9;
+  --desk-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 55%, #f1f5f9 100%);
+  --fg-rgb: 15 23 42;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+
+  --window-bg: rgb(255 255 255 / 0.72);
+  --window-bar: rgb(248 250 252 / 0.65);
+  --window-border: rgb(15 23 42 / 0.12);
+  --window-shadow: 0 30px 80px -24px rgb(15 23 42 / 0.3), 0 0 0 1px rgb(15 23 42 / 0.04);
+
+  --icon-shadow: rgb(15 23 42 / 0.25);
+  --icon-color: #0f172a;
+  --label-shadow: none;
+
+  --accent-a: #3b82f6;
+  --accent-b: #8b5cf6;
+  --ascii-ink: 71 85 105;
+  --ascii-glow: 15 23 42;
+  --ascii-invert: 1;
+
+  --link: #475569;
+  --link-hover: #2563eb;
+  --link-visited: #7c3aed;
+  --code-bg: #e2e8f0;
+  --code-ink: #b45309;
+  --quote-border: #cbd5e1;
+  --quote-ink: #475569;
+
+  --color-white: #0f172a;
+  --color-slate-50: #020617;
+  --color-slate-100: #0f172a;
+  --color-slate-200: #0f172a;
+  --color-slate-300: #334155;
+  --color-slate-400: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+}
+
+/* Candy: candy-pink desktop, deep plum ink, hot pink and violet accents. */
+[data-theme="candy"] {
+  color-scheme: light;
+  --desk-bg: #ffd6e8;
+  --desk-gradient:
+    radial-gradient(circle at 85% 15%, rgb(124 58 237 / 0.18), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgb(20 184 166 / 0.16), transparent 45%),
+    linear-gradient(135deg, #ffc2dc 0%, #ffe3ef 50%, #ffcde4 100%);
+  --fg-rgb: 74 16 72;
+  --ink: #4a1048;
+  --ink-muted: #8a3a78;
+
+  --window-bg: rgb(255 244 249 / 0.74);
+  --window-bar: rgb(255 226 239 / 0.68);
+  --window-border: rgb(74 16 72 / 0.16);
+  --window-shadow: 0 30px 80px -24px rgb(157 23 77 / 0.35), 0 0 0 1px rgb(74 16 72 / 0.05);
+
+  --icon-shadow: rgb(157 23 77 / 0.3);
+  --icon-color: #db2777;
+  --label-shadow: none;
+
+  --accent-a: #ff2e88;
+  --accent-b: #7c3aed;
+  --ascii-ink: 219 39 119;
+  --ascii-glow: 124 58 237;
+  --ascii-invert: 1;
+
+  --link: #be185d;
+  --link-hover: #0d9488;
+  --link-visited: #7c3aed;
+  --code-bg: #ffe0ee;
+  --code-ink: #7c3aed;
+  --quote-border: #f472b6;
+  --quote-ink: #8a3a78;
+
+  --color-white: #4a1048;
+  --color-slate-50: #2a0a29;
+  --color-slate-100: #3b0d3a;
+  --color-slate-200: #4a1048;
+  --color-slate-300: #5e1d5a;
+  --color-slate-400: #be185d;
+  --color-slate-500: #a3427f;
+  --color-slate-600: #c873a3;
+  --color-slate-700: #f0b3cf;
+  --color-slate-800: #ffd3e6;
+  --color-slate-900: #ffe6f1;
+  --color-slate-950: #fff3f8;
+}
+
+/* Glim: soft light-yellow desktop with nature-green ink. */
+[data-theme="glim"] {
+  color-scheme: light;
+  --desk-bg: #fbf6d3;
+  --desk-gradient:
+    radial-gradient(circle at 80% 20%, rgb(255 255 255 / 0.6), transparent 45%),
+    linear-gradient(135deg, #fbf5cc 0%, #fffbe6 50%, #f3eebf 100%);
+  --fg-rgb: 31 77 43;
+  --ink: #1f4d2b;
+  --ink-muted: #4f7a55;
+
+  --window-bg: rgb(255 253 240 / 0.76);
+  --window-bar: rgb(246 242 210 / 0.68);
+  --window-border: rgb(31 77 43 / 0.16);
+  --window-shadow: 0 30px 80px -24px rgb(31 77 43 / 0.28), 0 0 0 1px rgb(31 77 43 / 0.05);
+
+  --icon-shadow: rgb(31 77 43 / 0.25);
+  --icon-color: #2e7d32;
+  --label-shadow: none;
+
+  --accent-a: #7cb342;
+  --accent-b: #2e7d32;
+  --ascii-ink: 63 122 74;
+  --ascii-glow: 27 94 32;
+  --ascii-invert: 1;
+
+  --link: #3f7a4a;
+  --link-hover: #1b5e20;
+  --link-visited: #558b2f;
+  --code-bg: #eef2cf;
+  --code-ink: #8d6e00;
+  --quote-border: #9ccc65;
+  --quote-ink: #4f7a55;
+
+  --color-white: #1f4d2b;
+  --color-slate-50: #10291a;
+  --color-slate-100: #163522;
+  --color-slate-200: #1f4d2b;
+  --color-slate-300: #2f5d3a;
+  --color-slate-400: #3f7a4a;
+  --color-slate-500: #5c8a5f;
+  --color-slate-600: #86a982;
+  --color-slate-700: #c9d9a6;
+  --color-slate-800: #e6edc4;
+  --color-slate-900: #f3f5d8;
+  --color-slate-950: #fbfbea;
+}

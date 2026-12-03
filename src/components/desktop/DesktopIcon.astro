@@ -1,0 +1,18 @@
+---
+import TablerIcon, { type IconName } from "../TablerIcon.astro";
+
+export interface Props {
+  href: string;
+  label: string;
+  icon: IconName;
+}
+
+const { href, label, icon } = Astro.props;
+---
+
+<a href={href} class='desktop-icon' data-desktop-icon data-prefetch>
+  <span class='desktop-icon-tile'>
+    <TablerIcon name={icon} filled />
+  </span>
+  <span class='desktop-icon-label'>{label}</span>
+</a>

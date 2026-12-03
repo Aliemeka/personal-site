@@ -1,0 +1,728 @@
+/* Desktop shell: frame, top bar, icons and windows. */
+
+:root {
+  --frame-inset: 0px;
+}
+
+.desktop-body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--desk-bg);
+  color: var(--ink);
+}
+
+.desktop-frame {
+  position: fixed;
+  inset: var(--frame-inset);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--desk-gradient);
+}
+
+/* ---------- Top bar ---------- */
+
+.desktop-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  flex-shrink: 0;
+  padding: 0 16px;
+}
+
+.desktop-brand {
+  font-family: "Young Serif", serif;
+  font-synthesis-weight: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.desktop-taskbar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.taskbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 180px;
+  padding: 5px 10px;
+  border: 1px solid rgb(var(--fg-rgb) / 0.1);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, opacity 150ms;
+}
+
+.taskbar-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar-item:hover {
+  background: rgb(var(--fg-rgb) / 0.06);
+  color: var(--ink);
+}
+
+.taskbar-item.is-active {
+  background: rgb(var(--fg-rgb) / 0.1);
+  border-color: rgb(var(--fg-rgb) / 0.2);
+  color: var(--ink);
+}
+
+.taskbar-item.is-minimized {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+/* ---------- Desktop surface ---------- */
+
+.desktop {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.desktop-ascii {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.desktop-icons {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+/* On phones the right-hand group sits in a second row under the first. */
+.desktop-icons-right {
+  top: 100px;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 80px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+
+.desktop-icon:hover {
+  background: transparent;
+}
+
+.desktop-icon:focus-visible {
+  outline: 2px solid rgb(var(--fg-rgb) / 0.6);
+  outline-offset: 2px;
+}
+
+.desktop-icon-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--icon-color);
+  transition: transform 180ms ease;
+}
+
+.desktop-icon:hover .desktop-icon-tile {
+  transform: translateY(-2px);
+}
+
+.desktop-icon:active .desktop-icon-tile {
+  transform: translateY(0) scale(0.94);
+}
+
+.desktop-icon-tile svg {
+  width: 56px;
+  height: 56px;
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 10px var(--icon-shadow));
+  transition: opacity 180ms ease;
+}
+
+.desktop-icon:hover .desktop-icon-tile svg,
+.desktop-icon:focus-visible .desktop-icon-tile svg {
+  opacity: 1;
+}
+
+/* Small dot under icons whose window is open. */
+.desktop-icon.is-open .desktop-icon-tile::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+
+.desktop-icon-label {
+  font-size: 13px;
+  text-shadow: var(--label-shadow);
+}
+
+.desktop-footer {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.desktop-footer p {
+  margin: 0;
+}
+
+.desktop-windows {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- Windows ---------- */
+
+.window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--win-w, 720px), calc(100% - 32px));
+  height: min(780px, calc(100% - 40px));
+  min-width: 320px;
+  min-height: 180px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  resize: both;
+  pointer-events: auto;
+  border: 1px solid var(--window-border);
+  border-radius: 12px;
+  background: var(--window-bg);
+  -webkit-backdrop-filter: var(--window-blur);
+  backdrop-filter: var(--window-blur);
+  color: var(--ink);
+  box-shadow: var(--window-shadow);
+  animation: window-in 180ms ease-out;
+}
+
+.window[data-fit] {
+  height: auto;
+  max-height: calc(100% - 40px);
+}
+
+/* Once the window manager has placed a window it uses left/top in px. */
+.window[data-placed] {
+  transform: none;
+}
+
+.window[data-template] {
+  display: none;
+}
+
+.window.is-minimized {
+  display: none;
+}
+
+/* Locked windows (e.g. the 404) can only be closed. */
+.window[data-locked] {
+  resize: none;
+}
+
+.window[data-locked] .window-btn:not(.window-btn-close) {
+  display: none;
+}
+
+.window.is-maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none;
+  transform: none;
+  resize: none;
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+
+.window-titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid rgb(var(--fg-rgb) / 0.08);
+  background: var(--window-bar);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.window.is-dragging .window-titlebar {
+  cursor: grabbing;
+}
+
+.window.is-maximized .window-titlebar {
+  cursor: default;
+}
+
+.window-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: opacity 150ms;
+}
+
+.window:not(.is-active) .window-title,
+.window:not(.is-active) .window-controls {
+  opacity: 0.5;
+}
+
+.window-controls {
+  display: flex;
+  gap: 2px;
+  transition: opacity 150ms;
+}
+
+.window-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 120ms, color 120ms;
+}
+
+.window-btn:hover {
+  background: rgb(var(--fg-rgb) / 0.1);
+  color: var(--ink);
+}
+
+.window-btn-close:hover {
+  background: rgb(244 63 94 / 0.85);
+}
+
+.window-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.window-btn .icon-restore,
+.window.is-maximized .window-btn .icon-max {
+  display: none;
+}
+
+.window.is-maximized .window-btn .icon-restore {
+  display: block;
+}
+
+.window-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  opacity: 0;
+}
+
+.window.is-loading .window-progress {
+  opacity: 1;
+  animation: window-progress 1.2s ease-out forwards;
+}
+
+.window-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--fg-rgb) / 0.2) transparent;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes window-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 85%;
+  }
+}
+
+/* ---------- Larger screens ---------- */
+
+@media (min-width: 768px) {
+  .desktop-topbar {
+    padding: 0 28px 0 40px;
+  }
+
+  .desktop-brand {
+    font-size: 1.1rem;
+  }
+
+  .desktop-icons {
+    top: 24px;
+    left: 24px;
+    right: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .desktop-icons-right {
+    left: auto;
+    right: 24px;
+  }
+
+  .desktop-icon-tile,
+  .desktop-icon-tile svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .desktop-footer {
+    left: auto;
+    right: 28px;
+    bottom: 20px;
+    text-align: right;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Phones: windows always fill the desktop ---------- */
+
+@media (max-width: 767px) {
+  .window,
+  .window[data-fit] {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none;
+    min-width: 0;
+    transform: none;
+    resize: none;
+    border-radius: 0;
+    border-width: 1px 0 0;
+  }
+
+  .window-titlebar {
+    cursor: default;
+  }
+
+  .window-btn-max {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    animation: none;
+  }
+}
+
+.is-busy,
+.is-busy * {
+  cursor: progress !important;
+}
+
+.toc a.is-current {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+
+/* ---------- Theme picker ---------- */
+
+.theme-picker {
+  flex-shrink: 0;
+}
+
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 8px;
+  border: 1px solid rgb(var(--fg-rgb) / 0.14);
+  border-radius: 10px;
+  background: rgb(var(--fg-rgb) / 0.04);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.theme-button:hover,
+.theme-button:has(+ .theme-menu:popover-open) {
+  background: rgb(var(--fg-rgb) / 0.09);
+  border-color: rgb(var(--fg-rgb) / 0.24);
+}
+
+.theme-swatch {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px rgb(var(--fg-rgb) / 0.25);
+}
+
+.theme-chevron,
+.theme-check {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-chevron {
+  color: var(--ink-muted);
+}
+
+.theme-menu {
+  position: fixed;
+  inset: auto;
+  top: calc(var(--frame-inset) + 54px);
+  right: calc(var(--frame-inset) + 16px);
+  margin: 0;
+  min-width: 180px;
+  padding: 6px;
+  border: 1px solid var(--window-border);
+  border-radius: 12px;
+  background: var(--window-bg);
+  -webkit-backdrop-filter: var(--window-blur);
+  backdrop-filter: var(--window-blur);
+  color: var(--ink);
+  box-shadow: var(--window-shadow);
+}
+
+.theme-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-option:hover,
+.theme-option:focus-visible {
+  background: rgb(var(--fg-rgb) / 0.08);
+  outline: none;
+}
+
+.theme-option-label {
+  flex: 1;
+}
+
+.theme-option .theme-check {
+  visibility: hidden;
+}
+
+.theme-option[aria-checked="true"] .theme-check {
+  visibility: visible;
+}
+
+/* ---------- 404: DVD-screensaver bounce ---------- */
+
+.bounce-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  --bounce-light: 65%;
+}
+
+[data-theme="light"] .bounce-stage,
+[data-theme="candy"] .bounce-stage,
+[data-theme="glim"] .bounce-stage {
+  --bounce-light: 40%;
+}
+
+.bounce-message {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.bounce-message a {
+  pointer-events: auto;
+}
+
+.bounce-code {
+  margin: 0;
+  font-size: clamp(6rem, 22cqw, 15rem);
+  line-height: 1;
+  /* Young Serif's figures dip below the baseline; leave room for them. */
+  padding-bottom: 0.12em;
+}
+
+/* The ASCII bust; its colour changes on every bounce. */
+.bounce-torso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.05;
+  font-weight: 700;
+  white-space: pre;
+  color: hsl(var(--bounce-hue, 200deg) 85% var(--bounce-light));
+  will-change: transform;
+  pointer-events: none;
+  transition: color 200ms ease;
+}
+
+.bounce-corner {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font-family: "Young Serif", serif;
+  font-size: clamp(2.5rem, 8cqw, 5rem);
+  color: var(--accent-a);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bounce-corner.is-visible {
+  animation: bounce-corner 1.6s ease-out;
+}
+
+@keyframes bounce-corner {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  30% {
+    transform: scale(1) rotate(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/* Show the version of the ASCII portrait that suits the theme. */
+.bounce-ascii-light {
+  display: none;
+}
+
+[data-theme="light"] .bounce-ascii-dark,
+[data-theme="candy"] .bounce-ascii-dark,
+[data-theme="glim"] .bounce-ascii-dark {
+  display: none;
+}
+
+[data-theme="light"] .bounce-ascii-light,
+[data-theme="candy"] .bounce-ascii-light,
+[data-theme="glim"] .bounce-ascii-light {
+  display: inline;
+}
+
+@media (max-width: 767px) {
+  .bounce-torso {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,56 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import TablerIcon, { type IconName } from "../components/TablerIcon.astro";
+
+const links: { label: string; handle: string; href: string; icon: IconName }[] = [
+  { label: "X / Twitter", handle: "@alliemeka", href: "https://x.com/alliemeka", icon: "brand-x" },
+  {
+    label: "LinkedIn",
+    handle: "Chukwuemeka Allison",
+    href: "https://www.linkedin.com/in/chukwuemeka-allison-7a693a105/",
+    icon: "brand-linkedin",
+  },
+  { label: "GitHub", handle: "Aliemeka", href: "https://github.com/Aliemeka", icon: "brand-github" },
+  { label: "Email", handle: "emekaallison4@gmail.com", href: "mailto:emekaallison4@gmail.com", icon: "mail" },
+  {
+    label: "Resume",
+    handle: "View on Notion",
+    href: "https://emekaallison.notion.site/Chukwuemeka-Allison-ea35b04285ad4aa3a5c6ee46e271d18f",
+    icon: "file-cv",
+  },
+];
+---
+
+<MainLayout title='Socials | Emeka Allison' windowTitle='Socials' width={560} fit>
+  <section class='px-6 py-8 @md:px-10 @md:py-10'>
+    <h1 class='text-4xl @md:text-5xl text-slate-200 animate-fade-in-up'>Find me elsewhere</h1>
+    <ul class='mt-6 divide-y divide-white/10'>
+      {
+        links.map((link, i) => (
+          <li
+            class='animate-fade-in-up'
+            style={{ animationDelay: `${150 + i * 80}ms`, animationFillMode: "both" }}
+          >
+            <a
+              href={link.href}
+              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel='noopener'
+              class='group flex items-center gap-4 py-4 text-slate-300 hover:text-white duration-200'
+            >
+              <TablerIcon name={link.icon} size={26} class='shrink-0 text-slate-400 group-hover:text-white duration-200' />
+              <span class='flex-1 min-w-0'>
+                <span class='block text-slate-200'>{link.label}</span>
+                <span class='block text-sm text-slate-500 truncate'>{link.handle}</span>
+              </span>
+              <TablerIcon
+                name='arrow-up-right'
+                size={18}
+                class='shrink-0 text-slate-600 group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5 duration-200'
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</MainLayout>
