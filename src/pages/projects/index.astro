@@ -29,55 +29,64 @@ const pickCss = projects
   <style is:inline set:html={pickCss} />
 
   <ProjectsShell groups={groups} mode='pick'>
-    {
-      projects.map((project) => (
-        <input
-          slot='before'
-          class='sr-only'
-          type='radio'
-          name='project-pick'
-          id={`pick-${project.slug}`}
-          checked={project.slug === first}
-          aria-label={project.title}
-        />
-      ))
-    }
+    {projects.map((project) => (
+      <input
+        slot='before'
+        class='sr-only'
+        type='radio'
+        name='project-pick'
+        id={`pick-${project.slug}`}
+        checked={project.slug === first}
+        aria-label={project.title}
+      />
+    ))}
 
-    {
-      projects.map((project) => (
-        <article class='project-preview animate-fade-in' data-preview={project.slug}>
-          {project.image ? (
-            <img
-              src={project.image.url}
-              alt={project.image.alt}
-              width='1200'
-              height='750'
-              loading='lazy'
-              decoding='async'
-              class='project-preview-image'
-            />
-          ) : (
-            <div class='project-preview-placeholder' aria-hidden='true'>
-              <span class='project-preview-placeholder-title'>{project.title}</span>
-              <span class='project-preview-placeholder-tags'>{project.tags.slice(0, 4).join(" · ")}</span>
-            </div>
-          )}
-
-          <h2 class='mt-8 text-3xl @3xl:text-4xl text-slate-200'>{project.title}</h2>
-
-          <div class='mt-3 flex flex-wrap gap-2'>
-            {project.tags.map((tag) => (
-              <span class='px-3 py-1 text-xs rounded-full bg-slate-800 text-slate-300'>{tag}</span>
-            ))}
+    {projects.map((project) => (
+      <article
+        class='project-preview animate-fade-in'
+        data-preview={project.slug}
+      >
+        {project.image ? (
+          <img
+            src={project.image.url}
+            alt={project.image.alt}
+            width='1200'
+            height='750'
+            loading='lazy'
+            decoding='async'
+            class='project-preview-image'
+          />
+        ) : (
+          <div class='project-preview-placeholder' aria-hidden='true'>
+            <span class='project-preview-placeholder-title'>
+              {project.title}
+            </span>
+            <span class='project-preview-placeholder-tags'>
+              {project.tags.slice(0, 4).join(" · ")}
+            </span>
           </div>
+        )}
 
-          <p class='mt-5 max-w-prose text-slate-300 leading-relaxed @4xl:text-lg'>{project.description}</p>
+        <h2 class='mt-8 text-3xl @3xl:text-4xl text-slate-200'>
+          {project.title}
+        </h2>
 
-          <a href={project.url} class='project-preview-link'>
-            See project details <span aria-hidden='true'>→</span>
-          </a>
-        </article>
-      ))
-    }
+        <div class='mt-3 flex flex-wrap gap-2'>
+          {project.tags.map((tag) => (
+            <span class='px-3 py-1 text-xs rounded-full bg-slate-800 text-slate-300'>
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <p class='mt-5 max-w-prose text-slate-300 leading-relaxed @4xl:text-lg'>
+          {project.description}
+        </p>
+
+        <a href={project.url} class='project-preview-link text-sm'>
+          See project details <span aria-hidden='true'>→</span>
+        </a>
+      </article>
+    ))}
   </ProjectsShell>
 </MainLayout>
