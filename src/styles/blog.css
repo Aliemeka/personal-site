@@ -162,10 +162,28 @@
 }
 
 /* Images inside a write-up */
-.inner-blog p > img {
+.inner-blog p > img,
+.inner-blog figure > img {
   margin: 1.5rem auto;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.1);
+}
+
+/* Captioned images: ![alt](src "Caption") (see src/plugins/rehype-figure.mjs) */
+.inner-blog figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.inner-blog figure > img {
+  margin-bottom: 0;
+}
+
+.inner-blog figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink-muted);
 }
 
 /* Architecture diagrams: inline SVG coloured from the active theme. */
