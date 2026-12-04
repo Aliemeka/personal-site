@@ -1,65 +1,43 @@
-# Astro Starter Kit: Blog
+# emekaallison.com
 
-```
-npm create astro@latest -- --template blog
-```
+My personal site: a portfolio, blog and resume, styled as a desktop OS. Pages open as draggable windows over an ASCII-art portrait that ripples under your cursor.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/blog)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/s/github/withastro/astro/tree/latest/examples/blog)
+Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Features
 
+- Windows you can drag, resize, minimize and maximize, with a taskbar, and URLs that follow the focused window
+- Four themes: Dark, Light, Candy and Glim
+- A WebGL ASCII background
+- Blog, projects, resume (with a downloadable PDF) and a Lobby with books, an ASCII garden and some wisdom
+- RSS feed at `/rss.xml` and a sitemap
 
-![blog](https://user-images.githubusercontent.com/4677417/186189140-4ef17aac-c3c9-4918-a8c2-ce86ba1bb394.png)
+## Getting started
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-├── public/
-├── src/
-│   ├── components/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+yarn install
+yarn dev        # http://localhost:4321
+yarn build      # production build in dist/
+yarn preview    # serve the build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+To regenerate `public/resume.pdf`, run `node scripts/build-resume-pdf.mjs` while the site is running.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Project structure
 
-Any static assets, like images, can be placed in the `public/` directory.
+```
+src/
+├── pages/        # routes: blog posts and projects are Markdown here
+├── layouts/      # MainLayout.astro is the desktop shell
+├── components/
+├── scripts/      # desktop.ts is the window manager
+├── styles/       # themes.css holds the theme tokens
+├── data/         # resume and Lobby content
+└── config.ts     # site title, tagline, weather location
+```
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+See [AGENTS.md](AGENTS.md) for how the window manager works and the project's conventions.
 
 ## Credit
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The blog styling started from [Bear Blog](https://github.com/HermanMartinus/bearblog/).
