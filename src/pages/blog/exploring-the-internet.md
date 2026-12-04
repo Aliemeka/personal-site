@@ -18,9 +18,7 @@ Even though we all use the internet to meet some of our needs on a day-to-day ba
 
 The internet is a massive blessing because it creates billions of new economies. It provides opportunities to learn, explore and interact in ways never thought possible. Consider Google, for instance, we can get access to any information we want about anything we want to know freely, right from the comforts of our homes. Amazon enables us to buy books from anywhere in the world. Facebook lets us reconnect with past friends and family members. You are able to read this right now because you have access to the internet.
 
-![An interconnected world](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F9a259f0d-7b44-4e46-849f-19a12c2eb30a_1280x600.jpeg)
-
-<center><small>An interconnected world</small></center> <br>
+![An interconnected world](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F9a259f0d-7b44-4e46-849f-19a12c2eb30a_1280x600.jpeg "An interconnected world")
 
 ## Conception
 
@@ -30,13 +28,9 @@ The origin of the internet dates back to the 50s and 60s. The world was just rec
 
 In the summer of 1962, on August 2, Joseph Carl Robnett Licklider, nicknamed “Lick,” a computer scientist from MIT, proposed the “galactic network,” a concept in which computers around the world can communicate with each other effectively regardless of distance. This initiative sparked the motivation that would eventually lead to the creation of the **ARPANET**, a precursor to the internet.
 
-![J.C.R Licklider](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F7d4ed9e1-e2a1-4df7-a6d4-ad236e913bc7_1920x1280.jpeg)
+![J.C.R Licklider](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F7d4ed9e1-e2a1-4df7-a6d4-ad236e913bc7_1920x1280.jpeg "J.C.R Licklider A.K.A Lick was instrumental to the early days of the internet technology")
 
-<center><small>J.C.R Licklider A.K.A Lick was instrumental to the early days of the internet technology</small></center> <br>
-
-![Message Processor](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F7e6bfe2c-fc0f-4fbf-ba1f-b0cdbc494877_800x615.jpeg)
-
-<center><small>Message Processor flickered Lights according to the kind of message sent through the network</small></center> <br>
+![Message Processor](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F7e6bfe2c-fc0f-4fbf-ba1f-b0cdbc494877_800x615.jpeg "Message Processor flickered Lights according to the kind of message sent through the network")
 
 ## ARPANET - The Internet Precursor
 
@@ -44,9 +38,7 @@ In the late 1960s, the U.S. Department of Defense's Advanced Research Projects A
 
 The creation of ARPANET also paved the way for the development of email, with Ray Tomlinson developing the first email program in 1971, allowing users on different computers to send messages to one another for the first time.
 
-![Ray Tomlinson](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcdd04de2-5d2d-49d0-bc73-5eae4d17da32_580x327.jpeg)
-
-<center><small>Ray Tomlinson has the Guinness World Record for being the first man to send an email</small></center> <br>
+![Ray Tomlinson](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcdd04de2-5d2d-49d0-bc73-5eae4d17da32_580x327.jpeg "Ray Tomlinson has the Guinness World Record for being the first man to send an email")
 
 By the 1980s, the internet had grown beyond its military origins and was being used by academic institutions and researchers to share information and collaborate on projects.
 
@@ -56,9 +48,7 @@ In 1983, the TCP/IP protocol was established as the standard for communicating o
 
 The TCP/IP protocol was the result of the collaborative efforts of **Vint Cerf and Robert Kahn**, who are often referred to as the _"fathers of the internet"_. They were both researchers at the Defense Advanced Research Projects Agency (DARPA), where they worked on developing a way for different computer networks to communicate with each other. They realized that the existing protocols at that time were incompatible with each other, which made communication between different computer networks impossible.
 
-![Robert Kahn and Vinf Cert](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9566bff8-3a2b-47dc-8b92-c7540c3230ae_1200x800.jpeg)
-
-<center><small>L-R: Robert Kahn and Vinf Cert, the fathers of the internet</small></center> <br>
+![Robert Kahn and Vinf Cert](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9566bff8-3a2b-47dc-8b92-c7540c3230ae_1200x800.jpeg "L-R: Robert Kahn and Vinf Cert, the fathers of the internet")
 
 To solve this problem, Cerf and Kahn developed the Transmission Control Protocol (TCP) and the Internet Protocol (IP), which together became the TCP/IP protocol. The TCP protocol was responsible for breaking data into packets and ensuring that they were transmitted correctly, while the IP protocol was responsible for routing the packets to their correct destination.
 
@@ -72,9 +62,7 @@ The invention of the World Wide Web revolutionized the way people accessed and s
 
 The first web browser was called WorldWideWeb and was released in 1991. It was initially only available on the NeXTSTEP operating system but was later ported to other systems. In 1993, the web became more widely accessible with the release of Mosaic, a web browser developed by Marc Andreessen and his team at the National Center for Supercomputing Applications (NCSA) at the University of Illinois. Mosaic was the first web browser to display images inline with text, making the web more visually appealing and user-friendly. The success of Mosaic led to the development of Netscape Navigator, which became the dominant web browser in the mid-1990s. The World Wide Web changed the internet forever, making it a platform for sharing and accessing information, commerce, and entertainment on a global scale.
 
-![The Mosaic Browser](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb7498831-f9e4-4fe2-a8af-1f0cd7add483_550x288.jpeg)
-
-<center><small>The Mosaic Browser</small></center> <br>
+![The Mosaic Browser](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb7498831-f9e4-4fe2-a8af-1f0cd7add483_550x288.jpeg "The Mosaic Browser")
 
 ## The Internet Today
 
@@ -84,9 +72,10 @@ E-commerce, which initially started with basic online shopping, has now expanded
 
 Social media platforms like Facebook, Twitter, and Instagram have transformed how people communicate and share information. These platforms allow users to connect with friends and family, share news and opinions, and consume content from a variety of sources. Social media has also enabled businesses to build brand awareness and engage with customers directly through targeted advertising and influencer marketing.
 
-![Apps on a phone screen](https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc71b3f50-5ea8-4516-ac8f-f112fd514747_947x750.jpeg)
-
-<center><small>Social Media apps on a phone screen. Credits: <a href="https://www.pexels.com/@magnus-mueller-1398178/" target="_blank"><b><u>Magnus Mueller</u></b></a> on Pexels</small></center> <br>
+<figure>
+  <img src="https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc71b3f50-5ea8-4516-ac8f-f112fd514747_947x750.jpeg" alt="Apps on a phone screen" />
+  <figcaption>Social Media apps on a phone screen. Credits: <a href="https://www.pexels.com/@magnus-mueller-1398178/" target="_blank" rel="noopener">Magnus Mueller</a> on Pexels</figcaption>
+</figure>
 
 In addition to e-commerce and social media, the interactive web has also enabled the rise of the gig economy. With the ability to work remotely, individuals can now offer their skills and services to clients from around the world. Freelancing platforms like Upwork and Fiverr have made it easier for freelancers to find work and for businesses to find skilled professionals for their projects.
 

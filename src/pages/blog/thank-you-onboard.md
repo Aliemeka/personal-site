@@ -90,9 +90,7 @@ And the rest of the team — every single one of them. You know who you are.
 
 ## The Daily Scrums We Actually Looked Forward To
 
-![The Onboard team on a daily scrum call](/onboard.jpeg)
-
-<center><small>This screenshot is from one of our daily scrums.</small></center> <br>
+![The Onboard team on a daily scrum call](/onboard.jpeg "This screenshot is from one of our daily scrums.")
 
 Look at these people. This is what a team that actually likes each other looks like. I'm the one in the glasses trying to look composed.
 

@@ -262,7 +262,6 @@ Most languages pick one of two ways to clean up heap memory:
 
 1. A **garbage collector** (Go, Java, Python) that runs in the background and frees memory for you — convenient, but with a runtime cost you don't control.
 2. **Manual management** (C, C++) where _you_ call `malloc`/`free` — fast, but forget a `free` and you leak memory; free twice and you crash.
-   <br><br>
 
 **Rust** takes a third path. There's **no garbage collector and no manual `free`**. Instead, memory is tied to ownership: when the owner of a value goes out of scope, Rust automatically frees it. We saw this earlier — `name` got dropped at the end of `hello`.
 
@@ -1079,8 +1078,6 @@ Out: cargo no fly. car go road
 - `cargo check` type-checks your code without producing a binary — much faster than a full build, and great for a tight feedback loop while coding.
 - `cargo doc --open` generates documentation from your code and comments, then opens it in the browser.
 - Ship optimised builds with `cargo build --release`.
-
-#
 
 On top of all that, the Rust developer ecosystem is also not as chaotic as that of Javascript. One toolchain manager (`rustup`), one build tool, one official formatter and one linter — there's no decision fatigue over which of five tools to glue together before you can even write code.
 
