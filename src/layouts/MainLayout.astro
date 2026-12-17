@@ -3,7 +3,12 @@ import BaseHead from "../components/BaseHead.astro";
 import DesktopIcon from "../components/desktop/DesktopIcon.astro";
 import Window from "../components/desktop/Window.astro";
 import ThemePicker from "../components/desktop/ThemePicker.astro";
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, WEATHER_LOCATION } from "../config";
+import {
+  SITE_TITLE,
+  SITE_TAGLINE,
+  SITE_DESCRIPTION,
+  WEATHER_LOCATION,
+} from "../config";
 import "../styles/global.css";
 import "../styles/blog.css";
 import "../styles/desktop.css";
@@ -87,7 +92,7 @@ const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE}`;
         </nav>
         <nav class='desktop-icons desktop-icons-right' aria-label='More'>
           <DesktopIcon href='/resume' label='Resume' icon='file-cv' />
-          <DesktopIcon href='/socials' label='Socials' icon='share' />
+          <DesktopIcon href='/contacts' label='Contacts' icon='share' />
           <DesktopIcon href='/hobbies' label='Hobbies' icon='ball-basketball' />
           <DesktopIcon href='/lobby' label='Lobby' icon='armchair' />
         </nav>
@@ -126,8 +131,7 @@ const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE}`;
             data-tz={WEATHER_LOCATION.timeZone}
             aria-live='polite'
             hidden
-          >
-          </p>
+          ></p>
           <p>
             © {year} {SITE_TITLE}
           </p>

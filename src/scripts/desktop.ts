@@ -42,7 +42,7 @@ const SECTION_LABELS: Record<string, string> = {
   about: "About",
   projects: "Projects",
   blog: "Blog",
-  socials: "Socials",
+  contacts: "Contacts",
   hobbies: "Hobbies",
   lobby: "Lobby",
   resume: "Resume",
@@ -76,7 +76,8 @@ export function keyFor(path: string): string {
   return path.split("/").filter(Boolean)[0] || "home";
 }
 
-const clamp = (n: number, min: number, max: number) => Math.min(Math.max(n, min), max);
+const clamp = (n: number, min: number, max: number) =>
+  Math.min(Math.max(n, min), max);
 
 /* ---------------------------------------------------------------- pages */
 
@@ -95,41 +96,53 @@ function pageFromContent(content: HTMLElement, docTitle: string): Page {
 /** Copy over any stylesheets the fetched page needs that this one lacks. */
 function adoptStyles(doc: Document) {
   const hrefs = new Set(
-    [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((l) => l.href),
+    [
+      ...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'),
+    ].map((l) => l.href),
   );
-  const inline = new Set([...document.querySelectorAll("style")].map((s) => s.textContent));
+  const inline = new Set(
+    [...document.querySelectorAll("style")].map((s) => s.textContent),
+  );
 
-  doc.head.querySelectorAll<HTMLElement>('link[rel="stylesheet"], style').forEach((node) => {
-    if (node instanceof HTMLLinkElement) {
-      const href = new URL(node.getAttribute("href") ?? "", location.href).href;
-      if (hrefs.has(href)) return;
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = href;
-      document.head.append(link);
-      hrefs.add(href);
-    } else if (!inline.has(node.textContent)) {
-      document.head.append(node.cloneNode(true));
-      inline.add(node.textContent);
-    }
-  });
+  doc.head
+    .querySelectorAll<HTMLElement>('link[rel="stylesheet"], style')
+    .forEach((node) => {
+      if (node instanceof HTMLLinkElement) {
+        const href = new URL(node.getAttribute("href") ?? "", location.href)
+          .href;
+        if (hrefs.has(href)) return;
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        document.head.append(link);
+        hrefs.add(href);
+      } else if (!inline.has(node.textContent)) {
+        document.head.append(node.cloneNode(true));
+        inline.add(node.textContent);
+      }
+    });
 }
 
 function loadPage(path: string): Promise<Page> {
   let page = pageCache.get(path);
   if (!page) {
-    page = fetch(path, { headers: { Accept: "text/html" } }).then(async (res) => {
-      // A 404 still returns the desktop's "not found" page, which opens in a window.
-      const isHtml = res.headers.get("content-type")?.includes("text/html");
-      if ((!res.ok && res.status !== 404) || !isHtml) {
-        throw new Error(`Cannot open ${path} in a window (${res.status})`);
-      }
-      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-      const content = doc.querySelector<HTMLElement>("[data-window-content]");
-      if (!content) throw new Error(`${path} has no window content`);
-      adoptStyles(doc);
-      return pageFromContent(content, doc.title);
-    });
+    page = fetch(path, { headers: { Accept: "text/html" } }).then(
+      async (res) => {
+        // A 404 still returns the desktop's "not found" page, which opens in a window.
+        const isHtml = res.headers.get("content-type")?.includes("text/html");
+        if ((!res.ok && res.status !== 404) || !isHtml) {
+          throw new Error(`Cannot open ${path} in a window (${res.status})`);
+        }
+        const doc = new DOMParser().parseFromString(
+          await res.text(),
+          "text/html",
+        );
+        const content = doc.querySelector<HTMLElement>("[data-window-content]");
+        if (!content) throw new Error(`${path} has no window content`);
+        adoptStyles(doc);
+        return pageFromContent(content, doc.title);
+      },
+    );
     page.catch(() => pageCache.delete(path));
     pageCache.set(path, page);
   }
@@ -157,7 +170,8 @@ function register(el: HTMLElement): Win {
   resizeObserver.observe(el);
 
   el.querySelector(".window-controls")!.addEventListener("click", (e) => {
-    const action = (e.target as Element).closest<HTMLElement>("[data-action]")?.dataset.action;
+    const action = (e.target as Element).closest<HTMLElement>("[data-action]")
+      ?.dataset.action;
     if (action === "close") close(win);
     else if (action === "minimize") minimize(win);
     else if (action === "maximize") toggleMaximize(win);
@@ -198,7 +212,9 @@ function createWindow(key: string, path: string, page: Page): Win {
   fill(win, path, page);
   if (page.maximized) setMaximized(win, true);
   if (!restoreGeometry(win)) {
-    const others = [...wins.values()].filter((w) => w !== win && !isMinimized(w)).length;
+    const others = [...wins.values()].filter(
+      (w) => w !== win && !isMinimized(w),
+    ).length;
     place(win, (others % 6) * CASCADE_OFFSET);
   }
   return win;
@@ -222,7 +238,11 @@ function place(win: Win, offset = 0) {
 function keepInView(win: Win) {
   const { el } = win;
   if (!("placed" in el.dataset) || mobile.matches) return;
-  const left = clamp(el.offsetLeft, EDGE_GRAB - el.offsetWidth, desktop.clientWidth - EDGE_GRAB);
+  const left = clamp(
+    el.offsetLeft,
+    EDGE_GRAB - el.offsetWidth,
+    desktop.clientWidth - EDGE_GRAB,
+  );
   const top = clamp(el.offsetTop, 0, Math.max(0, desktop.clientHeight - 40));
   el.style.left = `${left}px`;
   el.style.top = `${top}px`;
@@ -234,7 +254,11 @@ function topmost(except?: Win): Win | null {
   let best: Win | null = null;
   for (const w of wins.values()) {
     if (w === except || isMinimized(w)) continue;
-    if (!best || Number(w.el.style.zIndex || 0) > Number(best.el.style.zIndex || 0)) best = w;
+    if (
+      !best ||
+      Number(w.el.style.zIndex || 0) > Number(best.el.style.zIndex || 0)
+    )
+      best = w;
   }
   return best;
 }
@@ -286,7 +310,9 @@ const isLocked = (win: Win) => "locked" in win.el.dataset;
 function minimize(win: Win) {
   if (isLocked(win)) return;
   const hadFocus = win.el.contains(document.activeElement);
-  const tab = taskbar.querySelector<HTMLElement>(`[data-key="${CSS.escape(win.key)}"]`);
+  const tab = taskbar.querySelector<HTMLElement>(
+    `[data-key="${CSS.escape(win.key)}"]`,
+  );
   win.minimizing = true;
   win.el.classList.remove("is-active");
   if (active === win) {
@@ -314,7 +340,10 @@ function toggleMaximize(win: Win) {
 function setMaximized(win: Win, maximized: boolean) {
   win.el.classList.toggle("is-maximized", maximized);
   const btn = win.el.querySelector<HTMLElement>('[data-action="maximize"]')!;
-  btn.setAttribute("aria-label", maximized ? "Restore window" : "Maximize window");
+  btn.setAttribute(
+    "aria-label",
+    maximized ? "Restore window" : "Maximize window",
+  );
   btn.title = maximized ? "Restore" : "Maximize";
   saveGeometry(win);
 }
@@ -372,10 +401,15 @@ function syncUrl(mode: "push" | "replace" | "none") {
 function scrollToHash(win: Win, hash: string) {
   if (!hash || hash === "#") return;
   const id = decodeURIComponent(hash.slice(1));
-  win.body.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  win.body
+    .querySelector(`#${CSS.escape(id)}`)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function open(href: string, { push = true, origin }: { push?: boolean; origin?: DOMRect } = {}) {
+async function open(
+  href: string,
+  { push = true, origin }: { push?: boolean; origin?: DOMRect } = {},
+) {
   const url = new URL(href, location.href);
   const path = normalizePath(url.pathname);
   const key = keyFor(path);
@@ -426,11 +460,26 @@ async function open(href: string, { push = true, origin }: { push?: boolean; ori
   scrollToHash(win, url.hash);
 }
 
-function shouldIntercept(e: MouseEvent, a: HTMLAnchorElement, url: URL): boolean {
-  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+function shouldIntercept(
+  e: MouseEvent,
+  a: HTMLAnchorElement,
+  url: URL,
+): boolean {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  ) {
     return false;
   }
-  if ((a.target && a.target !== "_self") || a.hasAttribute("download") || "native" in a.dataset) {
+  if (
+    (a.target && a.target !== "_self") ||
+    a.hasAttribute("download") ||
+    "native" in a.dataset
+  ) {
     return false;
   }
   if (url.origin !== location.origin) return false;
@@ -454,7 +503,9 @@ function onDocumentClick(e: MouseEvent) {
   }
 
   e.preventDefault();
-  const tile = a.matches("[data-desktop-icon]") ? a.querySelector(".desktop-icon-tile") : null;
+  const tile = a.matches("[data-desktop-icon]")
+    ? a.querySelector(".desktop-icon-tile")
+    : null;
   void open(url.href, { origin: tile?.getBoundingClientRect() });
 }
 
@@ -480,7 +531,9 @@ function onTaskbarClick(e: MouseEvent) {
  */
 function render() {
   const existing = new Map(
-    [...taskbar.querySelectorAll<HTMLButtonElement>(".taskbar-item")].map((btn) => [btn.dataset.key!, btn]),
+    [...taskbar.querySelectorAll<HTMLButtonElement>(".taskbar-item")].map(
+      (btn) => [btn.dataset.key!, btn],
+    ),
   );
   order.forEach((key, i) => {
     const win = wins.get(key)!;
@@ -493,9 +546,11 @@ function render() {
       btn.dataset.key = key;
       btn.append(document.createElement("span"));
     }
-    if (taskbar.children[i] !== btn) taskbar.insertBefore(btn, taskbar.children[i] ?? null);
+    if (taskbar.children[i] !== btn)
+      taskbar.insertBefore(btn, taskbar.children[i] ?? null);
     const label = SECTION_LABELS[key] ?? win.title;
-    if (btn.firstElementChild!.textContent !== label) btn.firstElementChild!.textContent = label;
+    if (btn.firstElementChild!.textContent !== label)
+      btn.firstElementChild!.textContent = label;
     btn.title = win.title;
     btn.classList.toggle("is-active", win === active);
     btn.classList.toggle("is-minimized", isMinimized(win));
@@ -503,17 +558,20 @@ function render() {
   });
   existing.forEach((btn) => btn.remove());
 
-  document.querySelectorAll<HTMLAnchorElement>("[data-desktop-icon]").forEach((icon) => {
-    const key = keyFor(normalizePath(new URL(icon.href).pathname));
-    icon.classList.toggle("is-open", wins.has(key));
-  });
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-desktop-icon]")
+    .forEach((icon) => {
+      const key = keyFor(normalizePath(new URL(icon.href).pathname));
+      icon.classList.toggle("is-open", wins.has(key));
+    });
 }
 
 /** Highlight the table-of-contents entry for the heading in view. */
 function initToc(win: Win) {
   win.tocObserver?.disconnect();
   win.tocObserver = undefined;
-  const links = win.body.querySelectorAll<HTMLAnchorElement>(".toc a[data-slug]");
+  const links =
+    win.body.querySelectorAll<HTMLAnchorElement>(".toc a[data-slug]");
   if (!links.length) return;
 
   const observer = new IntersectionObserver(
@@ -521,7 +579,10 @@ function initToc(win: Win) {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         links.forEach((link) => {
-          link.classList.toggle("is-current", link.dataset.slug === entry.target.id);
+          link.classList.toggle(
+            "is-current",
+            link.dataset.slug === entry.target.id,
+          );
         });
       }
     },
@@ -529,7 +590,9 @@ function initToc(win: Win) {
   );
 
   links.forEach((link) => {
-    const heading = win.body.querySelector(`#${CSS.escape(link.dataset.slug!)}`);
+    const heading = win.body.querySelector(
+      `#${CSS.escape(link.dataset.slug!)}`,
+    );
     if (heading) observer.observe(heading);
   });
   win.tocObserver = observer;
@@ -554,9 +617,13 @@ function addCopyButtons(root: HTMLElement) {
 }
 
 async function onCopyClick(e: MouseEvent) {
-  const button = (e.target as Element | null)?.closest?.<HTMLButtonElement>(".code-copy");
+  const button = (e.target as Element | null)?.closest?.<HTMLButtonElement>(
+    ".code-copy",
+  );
   if (!button) return;
-  const text = button.parentElement?.querySelector("pre")?.innerText.replace(/\n$/, "") ?? "";
+  const text =
+    button.parentElement?.querySelector("pre")?.innerText.replace(/\n$/, "") ??
+    "";
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = "Copied";
@@ -581,7 +648,6 @@ function prefetch(e: Event) {
   if (win?.url !== path) loadPage(path).catch(() => {});
 }
 
-
 /* ---------------------------------------------------------- motion */
 
 /** Grow a window out of `from` (an icon or tab), or shrink it into it. */
@@ -592,14 +658,20 @@ function zoom(win: Win, from: DOMRect, direction: "in" | "out"): Promise<void> {
   const dx = from.left + from.width / 2 - (r.left + r.width / 2);
   const dy = from.top + from.height / 2 - (r.top + r.height / 2);
   const scale = clamp(from.width / r.width, 0.04, 0.25);
-  const small = { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0 };
+  const small = {
+    transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+    opacity: 0,
+  };
   const full = { transform: "translate(0px, 0px) scale(1)", opacity: 1 };
   win.el.style.animation = "none"; // replaces the default pop-in
   const duration = direction === "in" ? 280 : 220;
-  const animation = win.el.animate(direction === "in" ? [small, full] : [full, small], {
-    duration,
-    easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
-  });
+  const animation = win.el.animate(
+    direction === "in" ? [small, full] : [full, small],
+    {
+      duration,
+      easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    },
+  );
   return settled(animation, duration);
 }
 
@@ -634,16 +706,23 @@ function fadeOut(el: HTMLElement) {
 
 /** After a window closes or minimizes, put focus somewhere sensible. */
 function returnFocus(key: string) {
-  const icon = [...document.querySelectorAll<HTMLAnchorElement>("[data-desktop-icon]")].find(
-    (a) => keyFor(normalizePath(new URL(a.href).pathname)) === key,
-  );
-  const target = icon ?? active?.el ?? document.querySelector<HTMLElement>(".desktop-brand");
+  const icon = [
+    ...document.querySelectorAll<HTMLAnchorElement>("[data-desktop-icon]"),
+  ].find((a) => keyFor(normalizePath(new URL(a.href).pathname)) === key);
+  const target =
+    icon ?? active?.el ?? document.querySelector<HTMLElement>(".desktop-brand");
   target?.focus({ preventScroll: true });
 }
 
 /* ----------------------------------------------- remembered positions */
 
-type Geometry = { left: string; top: string; width?: string; height?: string; maximized?: boolean };
+type Geometry = {
+  left: string;
+  top: string;
+  width?: string;
+  height?: string;
+  maximized?: boolean;
+};
 
 function loadGeometry(): Record<string, Geometry> {
   try {
@@ -725,10 +804,14 @@ export function initDesktop() {
   template = document.getElementById("window-template") as HTMLTemplateElement;
   defaultTitle = document.body.dataset.homeTitle || document.title;
 
-  const initial = layer.querySelector<HTMLElement>("[data-window]:not([data-template])");
+  const initial = layer.querySelector<HTMLElement>(
+    "[data-window]:not([data-template])",
+  );
   if (initial) {
     const win = register(initial);
-    const content = initial.querySelector<HTMLElement>("[data-window-content]")!;
+    const content = initial.querySelector<HTMLElement>(
+      "[data-window-content]",
+    )!;
     const page = pageFromContent(content, document.title);
     win.title = page.title;
     pageCache.set(win.url, Promise.resolve(page));
@@ -743,7 +826,10 @@ export function initDesktop() {
   render();
 
   history.replaceState({ desktop: true }, "", location.href);
-  window.addEventListener("popstate", () => void open(location.href, { push: false }));
+  window.addEventListener(
+    "popstate",
+    () => void open(location.href, { push: false }),
+  );
   document.addEventListener("click", onDocumentClick);
   taskbar.addEventListener("click", onTaskbarClick);
   document.addEventListener("keydown", onKeydown);
